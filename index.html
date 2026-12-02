@@ -105,7 +105,7 @@ body.family54{background:#101014}.family54 #family54{--panel:#1c1c23;--border:#3
 #entry54 [hidden]{display:none!important}#entry54>h1{margin:8px 0 16px}#confirm54{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:clamp(14px,4vw,24px)}#fields54 h2{margin:20px 0 10px;font-size:19px}#dateChoice60,#date54{width:auto;margin:0 0 0 10px}.date60{display:flex;gap:8px;flex-wrap:wrap}.date60 label{display:flex;align-items:center}#picks60{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}#picks60 button,#easy54 label,#draft54,.duration60 button{background:#282832;color:var(--fg);border:1px solid #494951;border-radius:10px;padding:8px 12px}#picks60 button[aria-pressed=true],#easy54 label:has(:checked){border-color:#fafafa}#picks60 button[aria-pressed=true]:before{content:'✓ ';}#activity54{font-size:18px}.duration60{display:flex;align-items:center;gap:12px}.duration60 label{display:flex;align-items:baseline;gap:6px;margin:0}.duration60 input{font:bold 26px system-ui;text-align:center;width:90px;margin:0}.duration60 button{min-width:45px}#easy54{margin:7px 0}#entry54 #save54{margin-top:14px;font-size:17px}#caption54:empty{display:none}
 #ask54:not(:empty){padding:12px 14px;background:#343039;color:#fff;border-radius:8px}#flash54:not(:empty){padding:12px 14px;background:#233a32;color:#edfff7;border-radius:8px}.agenda62{margin-top:18px;padding:14px;background:var(--panel);border:1px solid var(--border);border-radius:14px}#family54 .agenda62 h2{margin:0 0 12px}:is(#days62,#planDays63){display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}:is(#days62,#planDays63) button{min-width:0;padding:6px 0;display:grid;justify-items:center;gap:3px;background:#25252d;color:var(--fg);border:1px solid transparent;border-radius:9px;font-size:12px}:is(#days62,#planDays63) button[aria-pressed=true]{border-color:#f5b7c6;background:#492736}:is(#days62,#planDays63) b{font-size:17px}:is(#days62,#planDays63) [aria-current=date] b{text-decoration:underline;text-underline-offset:3px}:is(#days62,#planDays63) small{height:1em;color:#ffc0d1}.legend62{font-size:12px;color:var(--muted)}:is(#detail62,#planDetail63) p{margin:5px 0}#summary62{border-top:1px solid var(--border);padding-top:9px;margin:9px 0 0}
 .planActions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.planActions button{min-height:44px}.planRow57{flex-wrap:wrap}.planRow57 .planActions{flex-basis:100%}#planSummary{color:var(--muted);line-height:1.4}
-</style></head>
+.removeSession{display:block;margin-top:16px;color:#ffafc2!important;min-height:44px}.removeSession[hidden]{display:none!important}</style></head>
 <body><div class="wrap">
 <header><div><div class="eyebrow">Supabase staging · TEST ONLY</div><h1>Training Hub</h1><div class="small">Private training · Athlete and Trainer</div></div>
 <div class="row" id="account" hidden><span id="accountLabel" class="small"></span><button id="logout" class="ghost" type="button">Sign out</button></div></header>
@@ -124,7 +124,7 @@ body.family54{background:#101014}.family54 #family54{--panel:#1c1c23;--border:#3
 <nav class="familyNav" aria-label="Treningsoversikt"><button data-pane="dash56">Oversikt</button><button data-pane="plan56">Plan</button><button data-pane="progress56">Utvikling</button></nav>
 <section id="dash56"><button id="start54">Logg økt</button><h2>Denne uken</h2><div id="stats56"></div><label><input type="checkbox" id="details56"> Vis detaljer og RPE</label><section class="agenda62"><h2>Uka samlet</h2><div id="days62" aria-label="Velg dag" role="group"></div><p class="legend62">● Gjennomført　○ Planlagt　H Hvile</p><div id="detail62" aria-live="polite"></div><p id="summary62"></p></section><h2>Økter siste 7 dager</h2><div id="week54"></div><div id="observations" hidden></div><details id="dayNote"><summary>Noe å merke?</summary><form id="noteForm"><label>Hva merket du i dag? <small>Synlig for utøver og foresatte.</small><input id="dayText" required maxlength="160"></label><button>Lagre notat</button></form></details>
 </section>
-<section id="plan56" hidden><form id="planEdit63" class="card" hidden><h2>Endre planlagt økt</h2><label>Aktivitet<input id="pt63" required minlength="2" maxlength="120"></label><label>Dato<input id="pd63" type="date" required></label><label>Minutter<input id="pm63" type="number" min="5" max="480" required></label><label>Planlagt RPE (valgfritt)<input id="pr63" type="number" min="1" max="10"></label><button>Lagre endringer</button> <button type="button" class="ghost" id="cancel63">Avbryt</button><p role="status" id="ps63"></p></form><h2>Plan neste 7 dager</h2><div class="planStats57" id="planStats57"></div><section class="agenda62"><h2>Uka samlet</h2><div class="row"><button id="prev63" class="ghost">← Forrige uke</button><button id="forward63" class="ghost">Neste uke →</button></div><div id="planDays63" aria-label="Velg dag" role="group"></div><p class="legend62">● Gjennomført　○ Planlagt　H Hvile</p><p id="planSummary"></p><div id="planDetail63" aria-live="polite"></div></section><h2>Kommende økter</h2><div id="next55"></div><button class="ghost" id="planTools56">Åpne treningsplanen</button></section>
+<section id="plan56" hidden><form id="planEdit63" class="card" hidden><h2>Endre planlagt økt</h2><label>Aktivitet<input id="pt63" required minlength="2" maxlength="120"></label><label>Dato<input id="pd63" type="date" required></label><label>Minutter<input id="pm63" type="number" min="5" max="480" required></label><label>Planlagt RPE (valgfritt)<input id="pr63" type="number" min="1" max="10"></label><button>Lagre endringer</button> <button type="button" class="ghost" id="cancel63">Avbryt</button><button type="button" class="ghost removeSession" id="deletePlan">Slett planlagt økt</button><p role="status" id="ps63"></p></form><h2>Plan neste 7 dager</h2><div class="planStats57" id="planStats57"></div><section class="agenda62"><h2>Uka samlet</h2><div class="row"><button id="prev63" class="ghost">← Forrige uke</button><button id="forward63" class="ghost">Neste uke →</button></div><div id="planDays63" aria-label="Velg dag" role="group"></div><p class="legend62">● Gjennomført　○ Planlagt　H Hvile</p><p id="planSummary"></p><div id="planDetail63" aria-live="polite"></div></section><h2>Kommende økter</h2><div id="next55"></div><button class="ghost" id="planTools56">Åpne treningsplanen</button></section>
 <div id="progress56" hidden><section aria-labelledby="trendTitle55"><h2 id="trendTitle55">Uke for uke</h2><p class="period55" id="period55"></p><section class="chart57"><div class="metric58" aria-label="Velg måltall" role="group"><button data-metric="load">Belastning (AU)</button><button data-metric="time">Tid</button><button data-metric="count">Økter</button></div><h3 id="metricTitle58"></h3><div id="chart58" class="columns57"></div><p id="insight63" aria-live="polite"></p><p class="small" id="loadHelp" hidden>Ukens belastning er summen av minutter × RPE for hver økt med registrert RPE.</p></section><h3 id="listTitle58"></h3><div id="weekList58"></div></section><button class="ghost" id="more54">Se flere treningsdetaljer</button></div></div>
 <div id="entry54" hidden><button class="ghost" id="back54">← Oversikt</button><h1 id="entryTitle"></h1>
 <form id="confirm54" novalidate><fieldset id="fields54"><div class="date60"><label>Dato<select id="dateChoice60"><option value="today">I dag</option><option value="yesterday">I går</option><option value="other">Velg dato</option></select></label><label id="custom60">Treningsdato<input type="date" id="date54" required></label></div>
@@ -133,7 +133,7 @@ body.family54{background:#101014}.family54 #family54{--panel:#1c1c23;--border:#3
 <h2>Hvor lenge?</h2><div class="duration60"><button type="button" id="less60" aria-label="Trekk fra fem minutter">−5</button><label><input type="number" id="minutes54" min="1" max="480" required aria-label="Varighet i minutter"> min</label><button type="button" id="plus60" aria-label="Legg til fem minutter">+5</button></div>
 <p id="caption54"></p><h2 id="level54"></h2><small id="effortStatus60">Valgfritt · Ikke oppgitt</small><div id="easy54"><label><input type="radio" name="e54" value="3"> Lett</label><label><input type="radio" name="e54" value="5"> Middels</label><label><input type="radio" name="e54" value="8"> Hard</label></div>
 <label><input type="checkbox" id="scale54"> Velg RPE 1–10</label><label id="number54" hidden>Opplevd anstrengelse (RPE)<input type="number" id="rpe54" min="1" max="10"></label>
-<details id="symBox"><summary>Noe å merke?</summary><label>Synlig for utøver og foresatte<input id="sym54" maxlength="160"></label></details></fieldset><p id="ask54" role="status" tabindex="-1"></p><button id="save54" type="submit">Lagre økt</button></form></div></section>
+<details id="symBox"><summary>Noe å merke?</summary><label>Synlig for utøver og foresatte<input id="sym54" maxlength="160"></label></details></fieldset><p id="ask54" role="status" tabindex="-1"></p><button id="save54" type="submit">Lagre økt</button><button type="button" class="ghost removeSession" id="deleteLog" hidden>Slett gjennomført økt</button></form></div></section>
 
 <div class="row spread"><div><div class="eyebrow" id="roleLabel"></div><h2 id="athleteTitle">Training overview</h2></div>
 <div class="row"><label for="athleteSelect" class="small">Athlete</label><select id="athleteSelect" style="width:auto;margin:0;min-width:140px"></select><button class="secondary" id="refresh">Refresh</button></div></div>
@@ -1435,6 +1435,33 @@ function openPlan63(p){
  familyPane('plan56');editingPlan63=p.id;
  $('planEdit63').hidden=false;$('pt63').value=p.title;$('pd63').value=p.session_date;$('pm63').value=p.planned_minutes;$('pr63').value=p.planned_rpe??'';$('ps63').textContent='';$('pt63').focus()
 }
+async function deleteSession(kind){
+ if(busy)return;
+ const isPlan=kind==='plan';
+ const item=isPlan?plans.find(p=>p.id===editingPlan63):logs.find(l=>pending?.editing&&l.id===pending.id);
+ if(!item)return;
+ const returnToPlan=isPlan||pending?.fromPlan;
+ const title=isPlan?item.title:item.activity;
+ const question='Slett '+(isPlan?'planlagt':'gjennomført')+' økt «'+title+'» fra '+dayLabel(item.session_date)+'?';
+ if(!window.confirm(question+(item.planned_session_id?' Planen blir tilgjengelig igjen.':'')))return;
+ const feedback=$(isPlan?'ps63':'ask54');
+ const button=$(isPlan?'deletePlan':'deleteLog');
+ busy=true;button.disabled=true;feedback.textContent='Sletter …';
+ try{
+  const result=await client.rpc('remove_training_session',{p_athlete:athlete.id,p_id:item.id,p_kind:kind});
+  if(result.error)throw result.error;
+  if(isPlan){plans=plans.filter(p=>p.id!==item.id);editingPlan63=null;$('planEdit63').hidden=true}
+  else logs=logs.filter(l=>l.id!==item.id);
+  homeScreen();
+  try{await refresh()}finally{
+   if(returnToPlan){familyPane('plan56');$('planDays63').querySelector('[data-date="'+item.session_date+'"]')?.click()}
+   info('Økta er slettet.')
+  }
+ }catch(err){feedback.textContent='Kunne ikke fullføre. '+err.message}
+ finally{busy=false;button.disabled=false}
+}
+$('deletePlan').onclick=()=>deleteSession('plan');
+$('deleteLog').onclick=()=>deleteSession('log');
 $('cancel63').onclick=()=>{$('planEdit63').hidden=true;editingPlan63=null};
 $('planEdit63').onsubmit=async e=>{
  e.preventDefault();if(busy||!editingPlan63)return;
@@ -1576,7 +1603,7 @@ for(const [id,delta] of [['less60',-5],['plus60',5]]){
 function openSession(plan,log,draft={}){
  const editing=!!log,owned=!editing||(!log.is_rest_day&&member().role==='athlete')||log.created_by===sessionUser.id;
  const title=plan?.title||log?.activity||draft.title||'',date=plan?.session_date||log?.session_date||draft.date||today;
- pending={completePlan:!!draft.completePlan,fromPlan:!!draft.completePlan&&!$('plan56').hidden,id:log?.id||crypto.randomUUID(),planId:plan?.id||log?.planned_session_id||null,editing,owned};
+ pending={completePlan:!!draft.completePlan,fromPlan:(editing||!!draft.completePlan)&&!$('plan56').hidden,id:log?.id||crypto.randomUUID(),planId:plan?.id||log?.planned_session_id||null,editing,owned};
  $('home54').hidden=true;$('entry54').hidden=false;$('describe54').hidden=editing||pending.completePlan;$('describe54').open=false;$('words54').value='';$('confirm54').hidden=false;
  $('entryTitle').textContent=editing?'Registrert økt':pending.completePlan?'Fullfør planlagt økt':isParent()?'Logg økt for '+childName():'Logg økt';
  $('caption54').textContent=draft.origin||'';
@@ -1591,6 +1618,7 @@ function openSession(plan,log,draft={}){
  $('rpe54').value=intensity??'';for(const r of document.querySelectorAll('[name=e54]'))r.checked=Number(r.value)===intensity;
  $('scale54').checked=!!intensity&&![3,5,8].includes(intensity);setScale();
  $('sym54').value=log?.family_session_details?.symptom||'';$('symBox').open=!!$('sym54').value;$('symBox').hidden=editing&&!$('sym54').value;$('sym54').readOnly=editing;
+ $('deleteLog').hidden=!(editing&&owned&&canLogTraining()&&!log.is_rest_day);
  $('fields54').disabled=!owned;$('save54').hidden=!owned;$('save54').textContent=editing?'Lagre endringer':'Lagre økt';
  $('ask54').textContent=owned?'':'Ført av en annen bruker.';info('');window.scrollTo(0,0)
 }
