@@ -135,6 +135,13 @@ body.family54{background:#101014}.family54 #family54{--panel:#1c1c23;--border:#3
 #newPlan65{margin:10px 0}
 #family54 :is(#trainerPlanEditor,#trainerStepsPanel,#sessionPanel,#checkinSection){margin:12px 0;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--panel)}
 #family54 #accountAdmin65{margin-top:12px}
+#repeatPanel66{margin:10px 0}
+#repeatWeek66{margin:8px 0;padding:12px;background:var(--panel);border:1px solid var(--border);border-radius:12px}
+#repeatWeek66 legend{font-weight:650}
+#repeatChoices66 label{display:flex;align-items:center;gap:7px;padding:6px 0;min-height:44px}
+#repeatChoices66 input{width:auto;margin:0;flex-shrink:0}
+#repeatStatus66:empty{display:none}
+.repeatEdit66{margin:8px 0}
 </style></head>
 <body><div class="wrap">
 <header><div><div class="eyebrow">Supabase staging · TEST ONLY</div><h1>Training Hub</h1><div class="small">Private training · Athlete and Trainer</div></div>
@@ -187,7 +194,10 @@ body.family54{background:#101014}.family54 #family54{--panel:#1c1c23;--border:#3
 <label>Varighet (min)<input id="trainerPlanMinutes" type="number" min="5" max="480" value="60" required></label>
 <label>Planned RPE<input id="trainerPlanRpe" type="number" min="1" max="10" value="5"></label>
 <label>Source<select id="trainerPlanSource"><option value="school">School</option><option value="club">Club</option><option value="self">Self / parent</option><option value="other">Other</option></select></label>
-</div><label>Notat<input id="trainerPlanNotes" maxlength="1000"></label><div class="row"><button id="trainerPlanSave" type="submit">Lagre plan</button><button id="trainerPlanCancel" class="ghost" type="button">Avbryt</button><button id="trainerPlanDelete65" class="ghost removeSession" type="button" hidden>Slett planlagt økt</button></div><p class="small" id="trainerPlanStatus" role="status"></p></form></div>
+</div><label>Notat<input id="trainerPlanNotes" maxlength="1000"></label><div id="trainerRepeat66" class="repeatEdit66" hidden>
+  <label>Endre <select id="trainerScope66"><option value="one">Bare denne økta</option><option value="future">Denne og kommende økter</option></select></label>
+  <button type="button" id="trainerSkip66" class="ghost">Hopp over denne gangen</button>
+ </div><div class="row"><button id="trainerPlanSave" type="submit">Lagre plan</button><button id="trainerPlanCancel" class="ghost" type="button">Avbryt</button><button id="trainerPlanDelete65" class="ghost removeSession" type="button" hidden>Slett planlagt økt</button></div><p class="small" id="trainerPlanStatus" role="status"></p></form></div>
 <section class="session-panel hidden" id="trainerStepsPanel">
   <h3>Øvelser og fokusområder</h3><p class="small">Add optional details to this saved training session. Use strength sets/reps, downhill technique, or endurance intervals.</p>
   <div id="trainerStepsList"></div>
@@ -205,7 +215,17 @@ body.family54{background:#101014}.family54 #family54{--panel:#1c1c23;--border:#3
   </form>
   </section>
 
-<form id="planEdit63" class="card" hidden><h2>Endre planlagt økt</h2><label>Aktivitet<input id="pt63" required minlength="2" maxlength="120"></label><label>Dato<input id="pd63" type="date" required></label><label>Minutter<input id="pm63" type="number" min="5" max="480" required></label><label>Planlagt RPE (valgfritt)<input id="pr63" type="number" min="1" max="10"></label><button>Lagre endringer</button> <button type="button" class="ghost" id="cancel63">Avbryt</button><button type="button" class="ghost removeSession" id="deletePlan">Slett planlagt økt</button><p role="status" id="ps63"></p></form><h2>Plan neste 7 dager</h2><div class="planStats57" id="planStats57"></div><section class="agenda62"><h2>Uka samlet</h2><div class="row"><button id="prev63" class="ghost">← Forrige uke</button><button id="forward63" class="ghost">Neste uke →</button></div><div id="planDays63" aria-label="Velg dag" role="group"></div><p class="legend62">● Gjennomført　○ Planlagt　H Hvile</p><p id="planSummary"></p><div id="planDetail63" aria-live="polite"></div></section>  <section class="session-panel hidden" id="sessionPanel" aria-label="Selected planned training session">
+<form id="planEdit63" class="card" hidden><h2>Endre planlagt økt</h2><label>Aktivitet<input id="pt63" required minlength="2" maxlength="120"></label><label>Dato<input id="pd63" type="date" required></label><label>Minutter<input id="pm63" type="number" min="5" max="480" required></label><label>Planlagt RPE (valgfritt)<input id="pr63" type="number" min="1" max="10"></label><div id="athleteRepeat66" class="repeatEdit66" hidden>
+  <label>Endre <select id="athleteScope66"><option value="one">Bare denne økta</option><option value="future">Denne og kommende økter</option></select></label>
+  <button type="button" id="athleteSkip66" class="ghost">Hopp over denne gangen</button>
+ </div><button>Lagre endringer</button> <button type="button" class="ghost" id="cancel63">Avbryt</button><button type="button" class="ghost removeSession" id="deletePlan">Slett planlagt økt</button><p role="status" id="ps63"></p></form><div id="repeatPanel66">
+ <button type="button" id="repeatOpen66" class="ghost" aria-expanded="false" aria-controls="repeatWeek66" hidden>↻ Gjør uka fast</button>
+ <form id="repeatWeek66" hidden>
+  <fieldset><legend>Hvilke økter skal gjentas?</legend><div id="repeatChoices66"></div></fieldset>
+  <label>Gjentas hver uke til <input id="repeatEnd66" type="date" required></label>
+  <button id="repeatSave66" type="submit">Lagre fast uke</button><p id="repeatStatus66" role="status"></p>
+ </form>
+</div><h2>Plan neste 7 dager</h2><div class="planStats57" id="planStats57"></div><section class="agenda62"><h2>Uka samlet</h2><div class="row"><button id="prev63" class="ghost">← Forrige uke</button><button id="forward63" class="ghost">Neste uke →</button></div><div id="planDays63" aria-label="Velg dag" role="group"></div><p class="legend62">● Gjennomført　○ Planlagt　H Hvile</p><p id="planSummary"></p><div id="planDetail63" aria-live="polite"></div></section>  <section class="session-panel hidden" id="sessionPanel" aria-label="Selected planned training session">
     <div class="row spread"><div><div class="eyebrow">Session details</div><h3 id="sessionPanelTitle"></h3></div><button type="button" class="ghost" id="sessionPanelClose" aria-label="Close session details">Close</button></div>
     <p class="small" id="sessionPanelSummary"></p><p class="small" id="sessionPanelNotes"></p>
     <div id="sessionStepProgress" class="step-progress"></div>
@@ -415,6 +435,7 @@ function renderView(){
 function resetTrainerPlan(){
   $("trainerPlanForm").reset();
   $("trainerPlanDelete65").hidden=true;
+  $('trainerRepeat66').hidden=true;$('trainerScope66').value='one';
   $("trainerPlanId").value="";$("trainerPlanDate").value=today;
   $("trainerPlanMinutes").value="60";$("trainerPlanRpe").value="5";
   $("trainerPlanHeading").textContent="Planlegg økt";$("trainerPlanSave").textContent="Lagre plan";
@@ -425,7 +446,8 @@ function editTrainerPlan(id){
   if(!canPlan())return;
   const p=plans.find(x=>x.id===id);if(!p)return;
   $("trainerPlanEditor").classList.remove("hidden");
-  $("trainerPlanDelete65").hidden=!canAdmin();
+  $("trainerPlanDelete65").hidden=!canAdmin()||!!p.recurrence_id;
+  $('trainerRepeat66').hidden=!p.recurrence_id;$('trainerScope66').value='one';
   $("trainerPlanId").value=p.id;$("trainerPlanDate").value=p.session_date;
   $("trainerPlanTitle").value=p.title;$("trainerPlanType").value=p.session_type||"other";
   $("trainerPlanMinutes").value=p.planned_minutes;
@@ -581,9 +603,9 @@ async function refresh(){
   $("athleteTitle").textContent=athlete.display_name+" · Training";
 
   // Limit data transfer to the dashboard history and upcoming window.
-  var start=shift(today,-75),end=shift(today,35);
+  var start=shift(today,-75),end=shift(today,recurrenceHorizon);
   var tasks=[
-    client.from("planned_sessions").select("id,session_date,title,session_type,planned_minutes,planned_rpe,source_type,notes").eq("athlete_id",athlete.id).gte("session_date",start).lte("session_date",end).order("session_date"),
+    client.from("planned_sessions").select("id,session_date,title,session_type,planned_minutes,planned_rpe,source_type,notes,created_by,recurrence_id").eq("athlete_id",athlete.id).gte("session_date",start).lte("session_date",end).order("session_date"),
     client.from("standalone_session_logs").select("id,created_at,planned_session_id,session_date,activity,actual_minutes,effort,status,is_rest_day,quality_focus,created_by,family_session_details(author_role,symptom)").eq("athlete_id",athlete.id).gte("session_date",start).lte("session_date",today).order("session_date",{ascending:false}),
     client.from("session_exercises").select("id,session_id,exercise_id,position,target_sets,target_reps,target_weight_kg,target_seconds,instructions").eq("athlete_id",athlete.id).order("position"),
     client.from("training_exercises").select("id,name,category").eq("athlete_id",athlete.id),
@@ -1202,13 +1224,17 @@ $("trainerPlanForm").addEventListener("submit",async function(e){
   const payload={athlete_id:athlete.id,session_date:date,title:title,session_type:type,
     planned_minutes:minutes,planned_rpe:rpe,source_type:source,notes:notes};
   $("trainerPlanSave").disabled=true;$("trainerPlanStatus").textContent="Saving…";
-  const result=id
+  const plan=plans.find(item=>item.id===id);
+  const recurring=!!plan?.recurrence_id;
+  const result=recurring
+    ? await recurringChange(plan,$('trainerScope66').value,payload)
+    : id
     ? await client.from("planned_sessions").update(payload).eq("id",id).eq("athlete_id",athlete.id).select("id")
     : await client.from("planned_sessions").insert({...payload,created_by:sessionUser.id}).select("id");
   $("trainerPlanSave").disabled=false;
   if(result.error){$("trainerPlanStatus").textContent="Save failed.";message(result.error);return;}
-  if(!result.data||result.data.length!==1){$("trainerPlanStatus").textContent="No matching plan updated.";return;}
-  const savedId=result.data[0].id;await refresh();
+  if(!recurring&&(!result.data||result.data.length!==1)){$("trainerPlanStatus").textContent="No matching plan updated.";return;}
+  const savedId=recurring?id:result.data[0].id;await refresh();
   familyPane('plan56');
   if(canPlan())editTrainerPlan(savedId);else resetTrainerPlan();
   info('Planlagt økt lagret.');
@@ -1465,6 +1491,8 @@ async function summarizeWeek62(days, inPlan=false){
 let planWeek63=0, editingPlan63=null;
 function openPlan63(p){
  familyPane('plan56');editingPlan63=p.id;
+ $('athleteRepeat66').hidden=!p.recurrence_id;$('athleteScope66').value='one';
+ $('deletePlan').hidden=!!p.recurrence_id;
  $('planEdit63').hidden=false;$('pt63').value=p.title;$('pd63').value=p.session_date;$('pm63').value=p.planned_minutes;$('pr63').value=p.planned_rpe??'';$('ps63').textContent='';$('pt63').focus()
 }
 async function deleteSession(kind){
@@ -1507,11 +1535,96 @@ $('planEdit63').onsubmit=async e=>{
  const id=editingPlan63,title=$('pt63').value.trim(),date=$('pd63').value,mins=Number($('pm63').value),rpe=$('pr63').value?Number($('pr63').value):null;
  busy=true;$('ps63').textContent='Lagrer …';
  try{
- const result=member().role==='athlete'?await client.rpc('athlete_edit_training_session',{p_athlete:athlete.id,p_id:id,p_kind:'plan',p_title:title,p_date:date,p_minutes:mins,p_rpe:rpe}):await client.from('planned_sessions').update({title,session_date:date,planned_minutes:mins,planned_rpe:rpe}).eq('id',id).eq('athlete_id',athlete.id).select('id').single();
+ const plan=plans.find(item=>item.id===id);
+ if(!plan)return;
+ const result=plan.recurrence_id
+  ? await recurringChange(plan,$('athleteScope66').value,{title,session_date:date,planned_minutes:mins,planned_rpe:rpe})
+  : member().role==='athlete'?await client.rpc('athlete_edit_training_session',{p_athlete:athlete.id,p_id:id,p_kind:'plan',p_title:title,p_date:date,p_minutes:mins,p_rpe:rpe}):await client.from('planned_sessions').update({title,session_date:date,planned_minutes:mins,planned_rpe:rpe}).eq('id',id).eq('athlete_id',athlete.id).select('id').single();
  if(result.error)throw result.error;
  await refresh();$('planEdit63').hidden=true;editingPlan63=null;familyPane('plan56');info('Planen er oppdatert.')
  }catch(err){$('ps63').textContent='Kunne ikke lagre. '+err.message}finally{busy=false}
 };
+const recurrenceHorizon=364;
+let repeatCandidates=[];
+function canEditRecurringPlan(plan){
+ return canPlan()||(member().role==='athlete'&&plan.source_type==='self'&&plan.created_by===sessionUser.id);
+}
+function prepareRepeatWeek(days){
+ repeatCandidates=days.flatMap(day=>day.plans).filter(plan=>canPlan()||(member().role==='athlete'&&plan.source_type==='self'));
+ $('repeatOpen66').hidden=!repeatCandidates.length;
+ $('repeatOpen66').setAttribute('aria-expanded','false');
+ $('repeatWeek66').hidden=true;
+}
+function repeatDateMinimum(){
+ const dates=[...$('repeatChoices66').querySelectorAll('input:checked')].map(input=>input.dataset.date).sort();
+ return dates.length?shift(dates.at(-1),7):'';
+}
+function configureRepeatDate(){
+ const min=repeatDateMinimum();
+ const input=$('repeatEnd66');
+ input.min=min&&min>today?min:today;
+ input.max=shift(today,recurrenceHorizon);
+ if(input.value<input.min)input.value=input.min;
+ $('repeatSave66').disabled=!min||input.min>input.max;
+}
+$('repeatOpen66').onclick=()=>{
+ const form=$('repeatWeek66');form.hidden=!form.hidden;
+ $('repeatOpen66').setAttribute('aria-expanded',String(!form.hidden));
+ if(form.hidden)return;
+ const host=$('repeatChoices66');host.replaceChildren();
+ for(const plan of repeatCandidates){
+  const label=document.createElement('label');
+  const input=document.createElement('input');input.type='checkbox';input.value=plan.id;input.dataset.date=plan.session_date;
+  input.checked=!plan.recurrence_id;
+  label.append(input,' '+dayLabel(plan.session_date)+' · '+plan.title+' · '+plan.planned_minutes+' min');
+  host.append(label);
+ }
+ const proposed=shift(repeatCandidates.at(-1).session_date,28);
+ $('repeatEnd66').value=proposed>today?proposed:shift(today,28);
+ $('repeatStatus66').textContent='';
+ configureRepeatDate();
+};
+$('repeatChoices66').onchange=configureRepeatDate;
+$('repeatWeek66').onsubmit=async event=>{
+ event.preventDefault();
+ if(busy||!canSelfPlan())return;
+ const ids=[...$('repeatChoices66').querySelectorAll('input:checked')].map(input=>input.value);
+ const athleteId=athlete.id, end=$('repeatEnd66').value;
+ if(!ids.length)return;
+ busy=true;$('repeatSave66').disabled=true;$('repeatStatus66').textContent='Lagrer …';
+ try{
+  const {data,error}=await client.rpc('training_repeat_week',{p_athlete:athleteId,p_plans:ids,p_until:end});
+  if(error)throw error;
+  if(athlete.id!==athleteId)return;
+  $('repeatWeek66').hidden=true;
+  info(data.created+' nye økter'+(data.skipped?' · '+data.skipped+' datoer hoppet over':'')+'.');
+  await refresh();
+ }catch(error){
+  if(athlete.id===athleteId)$('repeatStatus66').textContent='Kunne ikke lagre. '+error.message;
+ }finally{busy=false;configureRepeatDate()}
+};
+function recurringChange(plan,scope,values){
+ return client.rpc('training_change_recurrence',{
+  p_athlete:athlete.id,p_plan:plan.id,p_scope:scope,p_skip:!values,
+  p_date:values?.session_date??null,p_title:values?.title??null,p_minutes:values?.planned_minutes??null,
+  p_rpe:values?.planned_rpe??null,p_type:values?.session_type??null,p_source:values?.source_type??null,p_notes:values?.notes??null
+ });
+}
+async function skipRecurringPlan(plan,feedbackId){
+ if(!plan||busy||!canEditRecurringPlan(plan)||!window.confirm('Hoppe over «'+plan.title+'» '+dayLabel(plan.session_date)+'?'))return;
+ busy=true;
+ const athleteId=athlete.id;
+ try{
+  const {error}=await recurringChange(plan,'one',null);
+  if(error)throw error;
+  if(athlete.id!==athleteId)return;
+  resetTrainerPlan();$('planEdit63').hidden=true;editingPlan63=null;
+  await refresh();info('Denne økta er hoppet over.');
+ }catch(error){$(feedbackId).textContent='Kunne ikke hoppe over økta. '+error.message}
+ finally{busy=false}
+}
+$('trainerSkip66').onclick=()=>skipRecurringPlan(plans.find(p=>p.id===$('trainerPlanId').value),'trainerPlanStatus');
+$('athleteSkip66').onclick=()=>skipRecurringPlan(plans.find(p=>p.id===editingPlan63),'ps63');
 $('prev63').onclick=()=>{planWeek63--;renderFamilyWeek62(true)};
 $('forward63').onclick=()=>{planWeek63++;renderFamilyWeek62(true)};
 function addPlanActions(row,plan){
@@ -1531,14 +1644,18 @@ action('Se økt',()=>{
    $('sessionPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
   },true);
   if(canPlan())action('Endre',()=>{familyPane('plan56');$('trainerPlanSource').closest('label').hidden=false;editTrainerPlan(plan.id)},true);
-  else if(canSelfPlan())action('Endre',()=>{familyPane('plan56');openPlan63(plan)},true);
+  else if(canSelfPlan()&&(!plan.recurrence_id||canEditRecurringPlan(plan)))action('Endre',()=>{familyPane('plan56');openPlan63(plan)},true);
  if(actions.childElementCount)row.append(actions);
 }
 function renderFamilyWeek62(inPlan=false){
  const start=shift(monday(today),inPlan?7*planWeek63:0);
- const days=calendarModel(start).map(d=>({...d,plans:d.plans.filter(p=>!linkedLogForPlan(p.id))}));
+ const weekDays=calendarModel(start);
+ const days=weekDays.map(d=>({...d,plans:d.plans.filter(p=>!linkedLogForPlan(p.id))}));
  const host=$(inPlan?'planDays63':'days62');host.replaceChildren();
- if(inPlan){$('prev63').disabled=planWeek63<=-9;$('forward63').disabled=planWeek63>=4}
+ if(inPlan){
+  $('prev63').disabled=planWeek63<=-9;$('forward63').disabled=planWeek63>=52;
+  prepareRepeatWeek(weekDays);
+ }
  function selectDay(day,button){
   for(const b of host.children)b.setAttribute('aria-pressed',String(b===button));
   const title=document.createElement('strong');title.textContent=dayLabel(day.date);
@@ -1549,7 +1666,7 @@ function renderFamilyWeek62(inPlan=false){
    detail.append(p);return p
   }
   for(const l of day.logs)row(l.is_rest_day?'Registrert hviledag':'Gjennomført · '+l.activity+' · '+l.actual_minutes+' min'+(l.effort?' · RPE '+l.effort:' · RPE ubesvart'),!l.is_rest_day&&(member().role==='athlete'||l.created_by===sessionUser.id)?()=>openSession(null,l):null);
-  for(const p of day.plans)addPlanActions(row('Planlagt · '+p.title+' · '+p.planned_minutes+' min'+(p.planned_rpe?' · planlagt RPE '+p.planned_rpe:'')),p);
+  for(const p of day.plans)addPlanActions(row('Planlagt · '+p.title+' · '+p.planned_minutes+' min'+(p.planned_rpe?' · planlagt RPE '+p.planned_rpe:'')+(p.recurrence_id?' · ↻ Fast':'') ),p);
   if(!day.logs.length&&!day.plans.length)row('Ingen økter registrert eller planlagt')
  }
  for(const [i,d] of days.entries()){
