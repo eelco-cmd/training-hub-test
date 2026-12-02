@@ -104,6 +104,7 @@ body.family54{background:#101014}.family54 #family54{--panel:#1c1c23;--border:#3
 .metric58{display:inline-flex;gap:3px;background:#111116;padding:3px;border-radius:10px;margin-bottom:14px}.metric58 button{background:transparent;color:#d9d9e1;border:0;padding:7px 17px}.metric58 button[aria-pressed=true]{background:#e8e6eb;color:#18181e}.columns57 .col58{min-width:0;padding:2px 0;background:transparent;border:0;color:var(--fg);text-align:center;font:inherit;font-size:12px}.col58[aria-pressed=true]>span:nth-child(2){background:#46434f;border-radius:5px;padding:2px 4px}.col58>small{display:block;min-height:16px;font-size:10px!important}.plot58{height:125px;padding-top:20px;box-sizing:content-box;display:flex;flex-direction:column-reverse;align-items:center;border-bottom:1px solid var(--border);margin-bottom:6px}.plot58 strong{font-size:clamp(10px,2.4vw,13px);line-height:19px;white-space:nowrap}.band58{display:block;flex:none;width:64%;max-width:40px;background:#cf174a}.plot58 i:last-of-type{border-radius:4px 4px 0 0}.band58.b0{background:#77cec2}.band58.b1{background:#efae5e}.band58.b2{background:#ec4d79}.band58.b3{background:#91929f}#legend58{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:12px;margin-top:8px}#legend58 i{display:inline-block;width:9px;height:9px;margin-right:4px}#weekList58{background:var(--panel);border-radius:12px}#load58{margin:10px 0}@media(max-width:500px){.plot58{height:95px}}
 #entry54 [hidden]{display:none!important}#entry54>h1{margin:8px 0 16px}#confirm54{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:clamp(14px,4vw,24px)}#fields54 h2{margin:20px 0 10px;font-size:19px}#dateChoice60,#date54{width:auto;margin:0 0 0 10px}.date60{display:flex;gap:8px;flex-wrap:wrap}.date60 label{display:flex;align-items:center}#picks60{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}#picks60 button,#easy54 label,#draft54,.duration60 button{background:#282832;color:var(--fg);border:1px solid #494951;border-radius:10px;padding:8px 12px}#picks60 button[aria-pressed=true],#easy54 label:has(:checked){border-color:#fafafa}#picks60 button[aria-pressed=true]:before{content:'✓ ';}#activity54{font-size:18px}.duration60{display:flex;align-items:center;gap:12px}.duration60 label{display:flex;align-items:baseline;gap:6px;margin:0}.duration60 input{font:bold 26px system-ui;text-align:center;width:90px;margin:0}.duration60 button{min-width:45px}#easy54{margin:7px 0}#entry54 #save54{margin-top:14px;font-size:17px}#caption54:empty{display:none}
 #ask54:not(:empty){padding:12px 14px;background:#343039;color:#fff;border-radius:8px}#flash54:not(:empty){padding:12px 14px;background:#233a32;color:#edfff7;border-radius:8px}.agenda62{margin-top:18px;padding:14px;background:var(--panel);border:1px solid var(--border);border-radius:14px}#family54 .agenda62 h2{margin:0 0 12px}:is(#days62,#planDays63){display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}:is(#days62,#planDays63) button{min-width:0;padding:6px 0;display:grid;justify-items:center;gap:3px;background:#25252d;color:var(--fg);border:1px solid transparent;border-radius:9px;font-size:12px}:is(#days62,#planDays63) button[aria-pressed=true]{border-color:#f5b7c6;background:#492736}:is(#days62,#planDays63) b{font-size:17px}:is(#days62,#planDays63) [aria-current=date] b{text-decoration:underline;text-underline-offset:3px}:is(#days62,#planDays63) small{height:1em;color:#ffc0d1}.legend62{font-size:12px;color:var(--muted)}:is(#detail62,#planDetail63) p{margin:5px 0}#summary62{border-top:1px solid var(--border);padding-top:9px;margin:9px 0 0}
+.planActions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.planActions button{min-height:44px}.planRow57{flex-wrap:wrap}.planRow57 .planActions{flex-basis:100%}#planSummary{color:var(--muted);line-height:1.4}
 </style></head>
 <body><div class="wrap">
 <header><div><div class="eyebrow">Supabase staging · TEST ONLY</div><h1>Training Hub</h1><div class="small">Private training · Athlete and Trainer</div></div>
@@ -123,7 +124,7 @@ body.family54{background:#101014}.family54 #family54{--panel:#1c1c23;--border:#3
 <nav class="familyNav" aria-label="Treningsoversikt"><button data-pane="dash56">Oversikt</button><button data-pane="plan56">Plan</button><button data-pane="progress56">Utvikling</button></nav>
 <section id="dash56"><button id="start54">Logg økt</button><h2>Denne uken</h2><div id="stats56"></div><label><input type="checkbox" id="details56"> Vis detaljer og RPE</label><section class="agenda62"><h2>Uka samlet</h2><div id="days62" aria-label="Velg dag" role="group"></div><p class="legend62">● Gjennomført　○ Planlagt　H Hvile</p><div id="detail62" aria-live="polite"></div><p id="summary62"></p></section><h2>Økter siste 7 dager</h2><div id="week54"></div><div id="observations" hidden></div><details id="dayNote"><summary>Noe å merke?</summary><form id="noteForm"><label>Hva merket du i dag? <small>Synlig for utøver og foresatte.</small><input id="dayText" required maxlength="160"></label><button>Lagre notat</button></form></details>
 </section>
-<section id="plan56" hidden><form id="planEdit63" class="card" hidden><h2>Endre planlagt økt</h2><label>Aktivitet<input id="pt63" required minlength="2" maxlength="120"></label><label>Dato<input id="pd63" type="date" required></label><label>Minutter<input id="pm63" type="number" min="5" max="480" required></label><label>Planlagt RPE (valgfritt)<input id="pr63" type="number" min="1" max="10"></label><button>Lagre endringer</button> <button type="button" class="ghost" id="cancel63">Avbryt</button><p role="status" id="ps63"></p></form><h2>Plan neste 7 dager</h2><div class="planStats57" id="planStats57"></div><section class="agenda62"><h2>Uka samlet</h2><div class="row"><button id="prev63" class="ghost">← Forrige uke</button><button id="forward63" class="ghost">Neste uke →</button></div><div id="planDays63" aria-label="Velg dag" role="group"></div><p class="legend62">● Gjennomført　○ Planlagt　H Hvile</p><div id="planDetail63" aria-live="polite"></div></section><h2>Kommende økter</h2><div id="next55"></div><button class="ghost" id="planTools56">Åpne treningsplanen</button></section>
+<section id="plan56" hidden><form id="planEdit63" class="card" hidden><h2>Endre planlagt økt</h2><label>Aktivitet<input id="pt63" required minlength="2" maxlength="120"></label><label>Dato<input id="pd63" type="date" required></label><label>Minutter<input id="pm63" type="number" min="5" max="480" required></label><label>Planlagt RPE (valgfritt)<input id="pr63" type="number" min="1" max="10"></label><button>Lagre endringer</button> <button type="button" class="ghost" id="cancel63">Avbryt</button><p role="status" id="ps63"></p></form><h2>Plan neste 7 dager</h2><div class="planStats57" id="planStats57"></div><section class="agenda62"><h2>Uka samlet</h2><div class="row"><button id="prev63" class="ghost">← Forrige uke</button><button id="forward63" class="ghost">Neste uke →</button></div><div id="planDays63" aria-label="Velg dag" role="group"></div><p class="legend62">● Gjennomført　○ Planlagt　H Hvile</p><p id="planSummary"></p><div id="planDetail63" aria-live="polite"></div></section><h2>Kommende økter</h2><div id="next55"></div><button class="ghost" id="planTools56">Åpne treningsplanen</button></section>
 <div id="progress56" hidden><section aria-labelledby="trendTitle55"><h2 id="trendTitle55">Uke for uke</h2><p class="period55" id="period55"></p><section class="chart57"><div class="metric58" aria-label="Velg måltall" role="group"><button data-metric="load">Belastning (AU)</button><button data-metric="time">Tid</button><button data-metric="count">Økter</button></div><h3 id="metricTitle58"></h3><div id="chart58" class="columns57"></div><p id="insight63" aria-live="polite"></p><p class="small" id="loadHelp" hidden>Ukens belastning er summen av minutter × RPE for hver økt med registrert RPE.</p></section><h3 id="listTitle58"></h3><div id="weekList58"></div></section><button class="ghost" id="more54">Se flere treningsdetaljer</button></div></div>
 <div id="entry54" hidden><button class="ghost" id="back54">← Oversikt</button><h1 id="entryTitle"></h1>
 <form id="confirm54" novalidate><fieldset id="fields54"><div class="date60"><label>Dato<select id="dateChoice60"><option value="today">I dag</option><option value="yesterday">I går</option><option value="other">Velg dato</option></select></label><label id="custom60">Treningsdato<input type="date" id="date54" required></label></div>
@@ -1394,7 +1395,7 @@ function drawTrainingPeriod(){
  $('planStats57').innerHTML='<div><span>Planlagt tid</span><strong>'+number(mins/60)+' t</strong></div><div><span>Planlagte økter</span><strong>'+next.length+'</strong></div>';
  $('next55').replaceChildren(...next.map(p=>{
   const el=document.createElement('div');el.className='planRow57';
-  el.innerHTML='<div><strong>'+safe(p.title)+'</strong><small>'+safe(dayLabel(p.session_date))+'</small></div><span>'+safe(p.planned_minutes)+' min'+(p.planned_rpe>0?' · RPE '+safe(p.planned_rpe):'')+'</span>';return el
+  el.innerHTML='<div><strong>'+safe(p.title)+'</strong><small>'+safe(dayLabel(p.session_date))+'</small></div><span>'+safe(p.planned_minutes)+' min'+(p.planned_rpe>0?' · RPE '+safe(p.planned_rpe):'')+'</span>';addPlanActions(el,p);return el
  }));
  if(!next.length)$('next55').textContent='Ingen planlagte økter de neste sju dagene.';
 }
@@ -1407,17 +1408,18 @@ function familyPane(id){
 }
 for(const button of document.querySelectorAll('.familyNav button'))button.onclick=()=>familyPane(button.dataset.pane);
 $('planTools56').onclick=()=>{advanced54();showAthleteTab('plan')};
-let summaryKey62='';
-async function summarizeWeek62(days){
+const summaryKeys = new Map();
+async function summarizeWeek62(days, inPlan=false){
+ const target=inPlan?"planSummary":"summary62";
  const done=days.reduce((n,d)=>n+d.logs.filter(l=>!l.is_rest_day).length,0);
  const intro=done===1?'Én økt er registrert denne uka.':done+' økter er registrert denne uka.';
  const upcoming=days.filter(d=>d.date>=today&&d.plans.length);
  const facts=upcoming.map(d=>dayLabel(d.date)+' står '+d.plans.map(p=>p.title).join(' og ')+' på planen.');
  const key=JSON.stringify([athlete.id,today,intro,facts]);
- if(key===summaryKey62)return;
- summaryKey62=key;
+ if(summaryKeys.get(target)===key)return;
+ summaryKeys.set(target,key);
  const fallback=upcoming.findIndex(d=>d.plans.length>1);
- const write=i=>{if(summaryKey62===key)$('summary62').textContent=intro+(facts.length?' '+facts[i]:'')};
+ const write=i=>{if(summaryKeys.get(target)===key)$(target).textContent=(inPlan?'':intro+' ')+(facts.length?facts[i]:inPlan?'Ingen flere planlagte økter denne uka.':'')};
  write(Math.max(0,fallback));
  if(facts.length<2||!window.LanguageModel)return;
  let model;
@@ -1446,6 +1448,21 @@ $('planEdit63').onsubmit=async e=>{
 };
 $('prev63').onclick=()=>{planWeek63--;renderFamilyWeek62(true)};
 $('forward63').onclick=()=>{planWeek63++;renderFamilyWeek62(true)};
+function addPlanActions(row,plan){
+ const actions=document.createElement('span');actions.className='planActions';
+ function action(label,handler,secondary){
+  const b=document.createElement('button');b.type='button';b.textContent=label;
+  if(secondary)b.className='ghost';
+  b.setAttribute('aria-label',label+' · '+plan.title);b.onclick=handler;actions.append(b);
+ }
+ if(canLogTraining()&&plan.session_date<=today&&!linkedLogForPlan(plan.id)){
+  if(unlinkedPossibleMatches(plan).length){
+   const note=document.createElement('small');note.textContent='En lignende økt er allerede registrert.';actions.append(note);
+  }else action('Gjennomført',()=>openSession(plan,null,{completePlan:true,origin:'Fra planen · Bekreft varighet og hvordan økta føltes.'}),false);
+ }
+ if(canSelfPlan())action('Endre',()=>openPlan63(plan),true);
+ if(actions.childElementCount)row.append(actions);
+}
 function renderFamilyWeek62(inPlan=false){
  const start=shift(monday(today),inPlan?7*planWeek63:0);
  const days=calendarModel(start).map(d=>({...d,plans:d.plans.filter(p=>!linkedLogForPlan(p.id))}));
@@ -1458,10 +1475,10 @@ function renderFamilyWeek62(inPlan=false){
   function row(text,edit){
    const p=document.createElement('p');p.textContent=text;
    if(edit){const b=document.createElement('button');b.type='button';b.className='ghost';b.textContent='Endre';b.setAttribute('aria-label','Endre '+text);b.onclick=edit;p.append(' ',b)}
-   detail.append(p)
+   detail.append(p);return p
   }
   for(const l of day.logs)row(l.is_rest_day?'Registrert hviledag':'Gjennomført · '+l.activity+' · '+l.actual_minutes+' min'+(l.effort?' · RPE '+l.effort:' · RPE ubesvart'),!l.is_rest_day&&(member().role==='athlete'||l.created_by===sessionUser.id)?()=>openSession(null,l):null);
-  for(const p of day.plans)row('Planlagt · '+p.title+' · '+p.planned_minutes+' min'+(p.planned_rpe?' · planlagt RPE '+p.planned_rpe:''),canSelfPlan()?()=>openPlan63(p):null);
+  for(const p of day.plans)addPlanActions(row('Planlagt · '+p.title+' · '+p.planned_minutes+' min'+(p.planned_rpe?' · planlagt RPE '+p.planned_rpe:'')),p);
   if(!day.logs.length&&!day.plans.length)row('Ingen økter registrert eller planlagt')
  }
  for(const [i,d] of days.entries()){
@@ -1471,9 +1488,9 @@ function renderFamilyWeek62(inPlan=false){
   b.setAttribute('aria-label',dayLabel(d.date)+', '+done+' gjennomført, '+d.plans.length+' planlagt'+(rest?', registrert hvile':''));
   if(d.date===today)b.setAttribute('aria-current','date');
   b.innerHTML='<span>'+label+'</span><b>'+Number(d.date.slice(-2))+'</b><small>'+(done?'●':'')+(d.plans.length?'○':'')+(rest?'H':'')+'</small>';
-  b.onclick=()=>selectDay(d,b);host.append(b)
+  b.dataset.date=d.date;b.onclick=()=>selectDay(d,b);host.append(b)
  }
- const index=Math.max(0,days.findIndex(d=>d.date===today));selectDay(days[index],host.children[index]);if(!inPlan)summarizeWeek62(days)
+ const index=Math.max(0,days.findIndex(d=>d.date===today));selectDay(days[index],host.children[index]);summarizeWeek62(days,inPlan)
 }
 function homeScreen(){
  renderFamilyWeek62();renderFamilyWeek62(true);
@@ -1522,7 +1539,7 @@ function syncDate60(){
 }
 function suggestions60(){
  const host=$('picks60');host.replaceChildren();
- if(!pending||pending.editing)return;
+ if(!pending||pending.editing||pending.completePlan)return;
  const date=$('date54').value,seen=new Set();
  function add(label,apply,selected){
   const b=document.createElement('button');b.type='button';b.textContent=label;
@@ -1559,13 +1576,13 @@ for(const [id,delta] of [['less60',-5],['plus60',5]]){
 function openSession(plan,log,draft={}){
  const editing=!!log,owned=!editing||(!log.is_rest_day&&member().role==='athlete')||log.created_by===sessionUser.id;
  const title=plan?.title||log?.activity||draft.title||'',date=plan?.session_date||log?.session_date||draft.date||today;
- pending={id:log?.id||crypto.randomUUID(),planId:plan?.id||log?.planned_session_id||null,editing,owned};
- $('home54').hidden=true;$('entry54').hidden=false;$('describe54').hidden=editing;$('describe54').open=false;$('words54').value='';$('confirm54').hidden=false;
- $('entryTitle').textContent=editing?'Registrert økt':isParent()?'Logg økt for '+childName():'Logg økt';
+ pending={completePlan:!!draft.completePlan,fromPlan:!!draft.completePlan&&!$('plan56').hidden,id:log?.id||crypto.randomUUID(),planId:plan?.id||log?.planned_session_id||null,editing,owned};
+ $('home54').hidden=true;$('entry54').hidden=false;$('describe54').hidden=editing||pending.completePlan;$('describe54').open=false;$('words54').value='';$('confirm54').hidden=false;
+ $('entryTitle').textContent=editing?'Registrert økt':pending.completePlan?'Fullfør planlagt økt':isParent()?'Logg økt for '+childName():'Logg økt';
  $('caption54').textContent=draft.origin||'';
  $('activity54').value=title;$('date54').value=date;$('date54').max=today;
  $('minutes54').value=draft.minutes??log?.actual_minutes??plan?.planned_minutes??'';
- const locked=editing&&!!pending.planId&&member().role!=='athlete';
+ const locked=pending.completePlan||editing&&!!pending.planId&&member().role!=='athlete';
  $('activity54').readOnly=locked;$('date54').readOnly=locked;$('dateChoice60').disabled=locked;
  syncDate60();suggestions60();
  $('what60').textContent=isParent()?'Hva trente '+childName()+'?':'Hva trente du?';
@@ -1582,7 +1599,7 @@ $('easy54').onchange=effortStatus60;$('rpe54').oninput=effortStatus60;
 function setScale(){effortStatus60();$('number54').hidden=!$('scale54').checked;$('easy54').hidden=$('scale54').checked}
 $('scale54').onchange=()=>{if($('scale54').checked){$('rpe54').value=document.querySelector('[name=e54]:checked')?.value||$('rpe54').value}else{for(const r of document.querySelectorAll('[name=e54]'))r.checked=r.value===$('rpe54').value}setScale()};
 $('start54').onclick=()=>openSession(null,null);
-$('back54').onclick=()=>{if(!busy)homeScreen()};
+$('back54').onclick=()=>{if(!busy){const fromPlan=pending?.fromPlan;homeScreen();if(fromPlan)familyPane('plan56')}};
 $('draft54').onclick=async()=>{
  const words=$('words54').value.trim();if(!words){$('ask54').textContent='Beskriv økta med noen få ord.';return}
  const draftId=pending.id,child=athlete.id,d=parseTrainingDescription(words,today,'done'),date=d.date||today;
@@ -1618,7 +1635,8 @@ $('confirm54').onsubmit=async e=>{
  try{
  const result=pending.editing&&member().role==='athlete'?await client.rpc('athlete_edit_training_session',{p_athlete:athlete.id,p_id:pending.id,p_kind:'log',p_title:title,p_date:date,p_minutes:mins,p_rpe:effort}):pending.editing?await client.from('standalone_session_logs').update({activity:title,session_date:date,actual_minutes:mins,effort}).eq('id',pending.id).eq('created_by',sessionUser.id).eq('athlete_id',athlete.id).select('id').single():await client.rpc('training_family_log',{p_id:pending.id,p_athlete:athlete.id,p_date:date,p_activity:title,p_minutes:mins,p_effort:effort,p_plan:pending.planId||samePlans[0]?.id||null,p_quality:false,p_symptom:$('sym54').value.trim()});
  if(result.error)throw result.error;
- homeScreen();info(title+' · '+mins+' min lagret.');window.scrollTo(0,0);try{await refresh()}catch{info(title+' · '+mins+' min lagret. Last siden på nytt for å oppdatere oversikten.')}
+ const fromPlan=pending.fromPlan;
+ homeScreen();info(title+' · '+mins+' min lagret.');window.scrollTo(0,0);try{await refresh();if(fromPlan){familyPane('plan56');$('planDays63').querySelector('[data-date="'+date+'"]')?.click()}}catch{info(title+' · '+mins+' min lagret. Last siden på nytt for å oppdatere oversikten.')}
  }catch(err){feedback('Kunne ikke lagre økta. '+err.message)}finally{busy=false;$('save54').disabled=false;$('save54').textContent=pending?.editing?'Lagre endringer':'Lagre økt'}
 };
 $('noteForm').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;try{const n=$('dayText').value.trim();if(!n)return;const res=await client.from('training_family_day_notes').insert({id:crypto.randomUUID(),athlete_id:athlete.id,day:today,note:n});if(res.error)throw res.error;$('dayText').value='';await refresh();homeScreen();info('Notatet er lagret.')}catch(err){info(err.message)}finally{busy=false}};
