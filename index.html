@@ -187,7 +187,7 @@ body.family54{background:#101014}.family54 #family54{--panel:#1c1c23;--border:#3
 <label>Varighet (min)<input id="trainerPlanMinutes" type="number" min="5" max="480" value="60" required></label>
 <label>Planned RPE<input id="trainerPlanRpe" type="number" min="1" max="10" value="5"></label>
 <label>Source<select id="trainerPlanSource"><option value="school">School</option><option value="club">Club</option><option value="self">Self / parent</option><option value="other">Other</option></select></label>
-</div><label>Notat<input id="trainerPlanNotes" maxlength="1000"></label><div class="row"><button id="trainerPlanSave" type="submit">Lagre plan</button><button id="trainerPlanCancel" class="ghost" type="button">Avbryt</button></div><p class="small" id="trainerPlanStatus" role="status"></p></form></div>
+</div><label>Notat<input id="trainerPlanNotes" maxlength="1000"></label><div class="row"><button id="trainerPlanSave" type="submit">Lagre plan</button><button id="trainerPlanCancel" class="ghost" type="button">Avbryt</button><button id="trainerPlanDelete65" class="ghost removeSession" type="button" hidden>Slett planlagt økt</button></div><p class="small" id="trainerPlanStatus" role="status"></p></form></div>
 <section class="session-panel hidden" id="trainerStepsPanel">
   <h3>Øvelser og fokusområder</h3><p class="small">Add optional details to this saved training session. Use strength sets/reps, downhill technique, or endurance intervals.</p>
   <div id="trainerStepsList"></div>
@@ -414,6 +414,7 @@ function renderView(){
 
 function resetTrainerPlan(){
   $("trainerPlanForm").reset();
+  $("trainerPlanDelete65").hidden=true;
   $("trainerPlanId").value="";$("trainerPlanDate").value=today;
   $("trainerPlanMinutes").value="60";$("trainerPlanRpe").value="5";
   $("trainerPlanHeading").textContent="Planlegg økt";$("trainerPlanSave").textContent="Lagre plan";
@@ -424,6 +425,7 @@ function editTrainerPlan(id){
   if(!canPlan())return;
   const p=plans.find(x=>x.id===id);if(!p)return;
   $("trainerPlanEditor").classList.remove("hidden");
+  $("trainerPlanDelete65").hidden=!canAdmin();
   $("trainerPlanId").value=p.id;$("trainerPlanDate").value=p.session_date;
   $("trainerPlanTitle").value=p.title;$("trainerPlanType").value=p.session_type||"other";
   $("trainerPlanMinutes").value=p.planned_minutes;
@@ -1491,6 +1493,13 @@ async function deleteSession(kind){
  finally{busy=false;button.disabled=false}
 }
 $('deletePlan').onclick=()=>deleteSession('plan');
+$('trainerPlanDelete65').onclick=async()=>{
+ if(!canAdmin()||!$('trainerPlanId').value)return;
+ const id=$('trainerPlanId').value;
+ editingPlan63=id;
+ await deleteSession('plan');
+ if(!plans.some(plan=>plan.id===id))resetTrainerPlan();
+};
 $('deleteLog').onclick=()=>deleteSession('log');
 $('cancel63').onclick=()=>{$('planEdit63').hidden=true;editingPlan63=null};
 $('planEdit63').onsubmit=async e=>{
