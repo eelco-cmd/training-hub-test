@@ -142,6 +142,17 @@ body.family54{background:#101014}.family54 #family54{--panel:#1c1c23;--border:#3
 #repeatChoices66 input{width:auto;margin:0;flex-shrink:0}
 #repeatStatus66:empty{display:none}
 .repeatEdit66{margin:8px 0}
+#nextThree67{margin-top:14px;padding:12px 13px;border-radius:14px;border:1px solid var(--border);background:var(--panel)}
+#family54 #nextThreeTitle67{margin:0 0 8px;font-size:18px}
+#nextDays67{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#nextDays67>div{min-width:0;border-top:1px solid var(--border);padding:7px 2px;overflow-wrap:anywhere}
+#nextDays67 h3{font-size:13px;margin:0 0 4px}
+#nextDays67 ul{list-style:none;padding:0;margin:0}
+#nextDays67 li+li{margin-top:7px}
+#nextDays67 li strong,#nextDays67 li small{display:block}
+#nextDays67 li strong{font-size:13px}
+#nextDays67 small{font-size:11px}
+#nextFeedback67{margin-top:5px}
 </style></head>
 <body><div class="wrap">
 <header><div><div class="eyebrow">Supabase staging · TEST ONLY</div><h1>Training Hub</h1><div class="small">Private training · Athlete and Trainer</div></div>
@@ -177,6 +188,13 @@ body.family54{background:#101014}.family54 #family54{--panel:#1c1c23;--border:#3
   <p id="loadStatus64" role="status" hidden></p>
  </div>
  <button type="button" id="loadTrend64" class="ghost">Se uketrenden →</button>
+</section>
+<section id="nextThree67" aria-labelledby="nextThreeTitle67">
+ <h2 id="nextThreeTitle67">Neste 3 dager</h2>
+ <div id="nextDays67"></div>
+ <div class="loadInsight64" id="nextFeedback67" aria-live="polite" hidden>
+  <strong id="nextPattern67"></strong><p id="nextFacts67"></p><p id="nextQuestion67"></p>
+ </div>
 </section>
 <h2>Økter siste 7 dager</h2><div id="week54"></div><div id="observations" hidden></div><details id="checkinSection"><summary>Søvn og energi (privat)</summary>
 <form id="checkinForm"><label>Energy (1–5)<select id="energy"><option value="">Not answered</option><option value="1">1 · Very low</option><option value="2">2 · Low</option><option value="3">3 · Okay</option><option value="4">4 · Good</option><option value="5">5 · Great</option></select></label>
@@ -1755,7 +1773,63 @@ async function showLoadQuestion64(questions){
   }
  }catch{}finally{model?.destroy()}
 }
+function nextThreeDaysModel67(start){
+ return calendarModel(start).slice(0,3).map(day=>{
+  const completed=day.logs.filter(log=>!log.is_rest_day).map(log=>({
+   title:log.activity||'Trening',minutes:Number(log.actual_minutes),rpe:validRpe64(log.effort),completed:true
+  }));
+  const upcoming=day.plans.filter(plan=>!linkedLogForPlan(plan.id)).map(plan=>({
+   title:plan.title,minutes:Number(plan.planned_minutes),rpe:validRpe64(plan.planned_rpe),completed:false
+  }));
+  return {date:day.date,completed,upcoming,rest:day.logs.some(log=>log.is_rest_day)};
+ });
+}
+function nextThreeFeedback67(days, ownFeeling){
+ const upcomingHard=days.flatMap(day=>day.upcoming.filter(item=>loadBand64(item.rpe)==='hard'));
+ const privateQuestion=ownFeeling==='Tung'&&upcomingHard.length
+  ?'Hva vil du at treneren skal vite før den harde økta?' : '';
+ const hard=days.map(day=>[...day.completed,...day.upcoming].filter(item=>loadBand64(item.rpe)==='hard'));
+ const pair=hard.findIndex((items,index)=>items.length&&hard[index+1]?.length);
+ if(pair>=0){
+  const describe=(index)=>dayLabel(days[index].date)+': '+hard[index].map(item=>item.title).join(' og ');
+  return {title:'To harde dager på rad',facts:describe(pair)+' · '+describe(pair+1)+'.',
+   question:privateQuestion||'Er det noe dere vil avklare med treneren før neste økt?'};
+ }
+ const crowded=days.find(day=>day.upcoming.length>=2);
+ if(crowded){
+  return {title:'Flere økter samme dag',facts:dayLabel(crowded.date)+': '+crowded.upcoming.map(item=>item.title).join(' og ')+'.',
+   question:privateQuestion||'Hvilken av øktene vil dere prioritere hvis dagen blir full?'};
+ }
+ if(privateQuestion){
+  return {title:'En hard økt kommer',facts:upcomingHard[0].title+' er planlagt. Du har meldt tung dagsform.',question:privateQuestion};
+ }
+ return null;
+}
+function renderNextThreeDays67(days){
+ const dayNames=['I dag','I morgen','Overmorgen'];
+ const rows=days.map((day,index)=>{
+  const entries=[...day.completed,...day.upcoming];
+  const lines=entries.map(item=>{
+   const intensity=item.rpe?loadIntensities64[loadBand64(item.rpe)]:'Intensitet ikke oppgitt';
+   const duration=Number.isFinite(item.minutes)&&item.minutes>0?loadDuration64(item.minutes)+' · ':'';
+   return '<li><strong>'+safe(item.title)+'</strong><small>'+
+    (item.completed?'Gjennomført':'Planlagt')+' · '+duration+intensity+'</small></li>';
+  });
+  return '<div><h3>'+dayNames[index]+'</h3>'+
+   (lines.length?'<ul>'+lines.join('')+'</ul>':'<small>'+(day.rest?'Hviledag registrert':'Ingen økt planlagt')+'</small>')+'</div>';
+ });
+ $('nextDays67').innerHTML=rows.join('');
+}
+function renderNextThreeFeedback67(days, ownFeeling){
+ const feedback=nextThreeFeedback67(days,ownFeeling);
+ $('nextFeedback67').hidden=!feedback;
+ $('nextPattern67').textContent=feedback?.title||'';
+ $('nextFacts67').textContent=feedback?.facts||'';
+ $('nextQuestion67').textContent=feedback?.question||'';
+}
 function renderTrainingLoad64(recent, showRpe){
+ const nextDays=nextThreeDaysModel67(today);
+ renderNextThreeDays67(nextDays);
  const days=loadDaysModel64(recent,today);
  const hardDays=days.filter(day=>loadBand64(day.maxRpe)==='hard').length;
  const minutes=days.reduce((sum,day)=>sum+day.minutes,0);
@@ -1819,6 +1893,7 @@ function renderTrainingLoad64(recent, showRpe){
   $('loadPattern64').textContent=feedback.title;
   $('loadFacts64').textContent=feedback.facts;
   showLoadQuestion64(feedback.questions);
+  renderNextThreeFeedback67(nextDays,ownCheck?feeling:'');
  }
  const status=$('loadStatus64');
  status.hidden=true;
