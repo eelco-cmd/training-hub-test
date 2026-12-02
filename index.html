@@ -105,7 +105,33 @@ body.family54{background:#101014}.family54 #family54{--panel:#1c1c23;--border:#3
 #entry54 [hidden]{display:none!important}#entry54>h1{margin:8px 0 16px}#confirm54{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:clamp(14px,4vw,24px)}#fields54 h2{margin:20px 0 10px;font-size:19px}#dateChoice60,#date54{width:auto;margin:0 0 0 10px}.date60{display:flex;gap:8px;flex-wrap:wrap}.date60 label{display:flex;align-items:center}#picks60{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}#picks60 button,#easy54 label,#draft54,.duration60 button{background:#282832;color:var(--fg);border:1px solid #494951;border-radius:10px;padding:8px 12px}#picks60 button[aria-pressed=true],#easy54 label:has(:checked){border-color:#fafafa}#picks60 button[aria-pressed=true]:before{content:'✓ ';}#activity54{font-size:18px}.duration60{display:flex;align-items:center;gap:12px}.duration60 label{display:flex;align-items:baseline;gap:6px;margin:0}.duration60 input{font:bold 26px system-ui;text-align:center;width:90px;margin:0}.duration60 button{min-width:45px}#easy54{margin:7px 0}#entry54 #save54{margin-top:14px;font-size:17px}#caption54:empty{display:none}
 #ask54:not(:empty){padding:12px 14px;background:#343039;color:#fff;border-radius:8px}#flash54:not(:empty){padding:12px 14px;background:#233a32;color:#edfff7;border-radius:8px}.agenda62{margin-top:18px;padding:14px;background:var(--panel);border:1px solid var(--border);border-radius:14px}#family54 .agenda62 h2{margin:0 0 12px}:is(#days62,#planDays63){display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}:is(#days62,#planDays63) button{min-width:0;padding:6px 0;display:grid;justify-items:center;gap:3px;background:#25252d;color:var(--fg);border:1px solid transparent;border-radius:9px;font-size:12px}:is(#days62,#planDays63) button[aria-pressed=true]{border-color:#f5b7c6;background:#492736}:is(#days62,#planDays63) b{font-size:17px}:is(#days62,#planDays63) [aria-current=date] b{text-decoration:underline;text-underline-offset:3px}:is(#days62,#planDays63) small{height:1em;color:#ffc0d1}.legend62{font-size:12px;color:var(--muted)}:is(#detail62,#planDetail63) p{margin:5px 0}#summary62{border-top:1px solid var(--border);padding-top:9px;margin:9px 0 0}
 .planActions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.planActions button{min-height:44px}.planRow57{flex-wrap:wrap}.planRow57 .planActions{flex-basis:100%}#planSummary{color:var(--muted);line-height:1.4}
-.removeSession{display:block;margin-top:16px;color:#ffafc2!important;min-height:44px}.removeSession[hidden]{display:none!important}</style></head>
+.removeSession{display:block;margin-top:16px;color:#ffafc2!important;min-height:44px}.removeSession[hidden]{display:none!important}#trainingLoad64{margin-top:16px;padding:13px;border:1px solid var(--border);border-radius:14px;background:var(--panel);--load-easy:#69b8a6;--load-medium:#8d9fe8;--load-hard:#f17696;--load-unknown:#9295a5}
+#family54 #loadTitle64{margin:0;font-size:18px}
+.loadHeading64{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px}
+#loadTotal64{margin:4px 0 0;color:var(--muted);font-variant-numeric:tabular-nums}
+#loadTotal64 strong{font-size:23px;color:var(--fg)}
+#loadAU64,#loadStatus64{font-size:12px;color:var(--muted);margin:3px 0}
+#loadDays64{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:8px}
+#loadDays64 button{position:relative;min-width:0;height:94px;background:transparent;border:1px solid transparent;border-radius:8px;padding:0;color:var(--muted)}
+#loadDays64 button[aria-pressed=true]{border-color:#84566a;background:#30242f;color:var(--fg)}
+#loadDays64 i{position:absolute;bottom:25px;left:25%;width:50%;height:var(--load-height);border-radius:3px;background:var(--load-color)}
+#loadDays64 .empty64 i{height:2px;background:var(--load-unknown)}
+#loadDays64 small{position:absolute;left:0;right:0;bottom:4px;font-size:11px}
+#trainingLoad64 .easy64{--load-color:var(--load-easy)}
+#trainingLoad64 .medium64{--load-color:var(--load-medium)}
+#trainingLoad64 .hard64{--load-color:var(--load-hard)}
+#trainingLoad64 .unknown64{--load-color:var(--load-unknown)}
+.loadLegend64{display:flex;gap:3px 10px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:6px 0 9px}
+.loadLegend64 span:not(:last-child)::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;background:var(--load-color)}
+#loadDay64{border-top:1px solid var(--border);padding:8px 0;font-size:13px}
+#loadDay64 p{margin:2px 0;color:var(--muted)}
+.loadInsight64{background:#30232e;border-radius:9px;border-left:3px solid var(--load-hard);padding:8px 10px}
+.loadInsight64 p{margin:3px 0 0;font-size:13px;color:#e2d7e0}
+#loadCheck64,#loadTrend64{margin-top:10px}
+.loadFeelings64{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:5px}
+.loadFeelings64 button{min-width:0;padding:4px;background:#26262e;border:1px solid var(--border);color:var(--fg)}
+.loadFeelings64 button[aria-pressed=true]{background:#af1039;border-color:#af1039;color:#fff}
+</style></head>
 <body><div class="wrap">
 <header><div><div class="eyebrow">Supabase staging · TEST ONLY</div><h1>Training Hub</h1><div class="small">Private training · Athlete and Trainer</div></div>
 <div class="row" id="account" hidden><span id="accountLabel" class="small"></span><button id="logout" class="ghost" type="button">Sign out</button></div></header>
@@ -122,7 +148,26 @@ body.family54{background:#101014}.family54 #family54{--panel:#1c1c23;--border:#3
 <p id="flash54" role="status"></p>
 <div id="home54"><h1>Min trening</h1><label id="childChoice" hidden>Velg barn<select id="child54"></select></label>
 <nav class="familyNav" aria-label="Treningsoversikt"><button data-pane="dash56">Oversikt</button><button data-pane="plan56">Plan</button><button data-pane="progress56">Utvikling</button></nav>
-<section id="dash56"><button id="start54">Logg økt</button><h2>Denne uken</h2><div id="stats56"></div><label><input type="checkbox" id="details56"> Vis detaljer og RPE</label><section class="agenda62"><h2>Uka samlet</h2><div id="days62" aria-label="Velg dag" role="group"></div><p class="legend62">● Gjennomført　○ Planlagt　H Hvile</p><div id="detail62" aria-live="polite"></div><p id="summary62"></p></section><h2>Økter siste 7 dager</h2><div id="week54"></div><div id="observations" hidden></div><details id="dayNote"><summary>Noe å merke?</summary><form id="noteForm"><label>Hva merket du i dag? <small>Synlig for utøver og foresatte.</small><input id="dayText" required maxlength="160"></label><button>Lagre notat</button></form></details>
+<section id="dash56"><button id="start54">Logg økt</button><h2>Denne uken</h2><div id="stats56"></div><label><input type="checkbox" id="details56"> Vis detaljer og RPE</label><section class="agenda62"><h2>Uka samlet</h2><div id="days62" aria-label="Velg dag" role="group"></div><p class="legend62">● Gjennomført　○ Planlagt　H Hvile</p><div id="detail62" aria-live="polite"></div><p id="summary62"></p></section><section id="trainingLoad64" aria-labelledby="loadTitle64">
+ <div class="loadHeading64"><h2 id="loadTitle64">Treningsbelastning</h2><small>Siste 7 dager</small></div>
+ <p id="loadTotal64"></p>
+ <p id="loadAU64" hidden></p>
+ <div id="loadDays64" role="group" aria-label="Treningsminutter per dag"></div>
+ <div class="loadLegend64"><span class="easy64">Lett</span><span class="medium64">Middels</span><span class="hard64">Hard</span><span class="unknown64">RPE mangler</span><span>– Ingen økt logget</span></div>
+ <div id="loadDay64" aria-live="polite"></div>
+ <div class="loadInsight64"><strong id="loadPattern64"></strong><p id="loadFacts64"></p><p id="loadQuestion64" hidden></p></div>
+ <div id="loadCheck64" hidden>
+  <strong id="loadFeelingLabel64">Hvordan kjennes kroppen i dag?</strong>
+  <div class="loadFeelings64" role="group" aria-labelledby="loadFeelingLabel64">
+   <button type="button" data-feeling="Frisk" aria-pressed="false">Frisk</button>
+   <button type="button" data-feeling="Normal" aria-pressed="false">Normal</button>
+   <button type="button" data-feeling="Tung" aria-pressed="false">Tung</button>
+  </div>
+  <p id="loadStatus64" role="status" hidden></p>
+ </div>
+ <button type="button" id="loadTrend64" class="ghost">Se uketrenden →</button>
+</section>
+<h2>Økter siste 7 dager</h2><div id="week54"></div><div id="observations" hidden></div><details id="dayNote"><summary>Noe å merke?</summary><form id="noteForm"><label>Hva merket du i dag? <small>Synlig for utøver og foresatte.</small><input id="dayText" required maxlength="160"></label><button>Lagre notat</button></form></details>
 </section>
 <section id="plan56" hidden><form id="planEdit63" class="card" hidden><h2>Endre planlagt økt</h2><label>Aktivitet<input id="pt63" required minlength="2" maxlength="120"></label><label>Dato<input id="pd63" type="date" required></label><label>Minutter<input id="pm63" type="number" min="5" max="480" required></label><label>Planlagt RPE (valgfritt)<input id="pr63" type="number" min="1" max="10"></label><button>Lagre endringer</button> <button type="button" class="ghost" id="cancel63">Avbryt</button><button type="button" class="ghost removeSession" id="deletePlan">Slett planlagt økt</button><p role="status" id="ps63"></p></form><h2>Plan neste 7 dager</h2><div class="planStats57" id="planStats57"></div><section class="agenda62"><h2>Uka samlet</h2><div class="row"><button id="prev63" class="ghost">← Forrige uke</button><button id="forward63" class="ghost">Neste uke →</button></div><div id="planDays63" aria-label="Velg dag" role="group"></div><p class="legend62">● Gjennomført　○ Planlagt　H Hvile</p><p id="planSummary"></p><div id="planDetail63" aria-live="polite"></div></section><h2>Kommende økter</h2><div id="next55"></div><button class="ghost" id="planTools56">Åpne treningsplanen</button></section>
 <div id="progress56" hidden><section aria-labelledby="trendTitle55"><h2 id="trendTitle55">Uke for uke</h2><p class="period55" id="period55"></p><section class="chart57"><div class="metric58" aria-label="Velg måltall" role="group"><button data-metric="load">Belastning (AU)</button><button data-metric="time">Tid</button><button data-metric="count">Økter</button></div><h3 id="metricTitle58"></h3><div id="chart58" class="columns57"></div><p id="insight63" aria-live="polite"></p><p class="small" id="loadHelp" hidden>Ukens belastning er summen av minutter × RPE for hver økt med registrert RPE.</p></section><h3 id="listTitle58"></h3><div id="weekList58"></div></section><button class="ghost" id="more54">Se flere treningsdetaljer</button></div></div>
@@ -1519,6 +1564,161 @@ function renderFamilyWeek62(inPlan=false){
  }
  const index=Math.max(0,days.findIndex(d=>d.date===today));selectDay(days[index],host.children[index]);summarizeWeek62(days,inPlan)
 }
+const loadWeekdays64=['Man','Tir','Ons','Tor','Fre','Lør','Søn'];
+const loadIntensities64={easy:'Lett',medium:'Middels',hard:'Hard',unknown:'RPE mangler'};
+const loadFeelings64=['Frisk','Normal','Tung'];
+let loadSelection64=null, loadPromptKey64='', loadPromptChoice64=0;
+function validRpe64(rpe){
+ const value=Number(rpe);
+ return Number.isInteger(value)&&value>=1&&value<=10?value:0;
+}
+function loadBand64(rpe){
+ if(!rpe)return 'unknown';
+ if(rpe>=8)return 'hard';
+ return rpe>=5?'medium':'easy';
+}
+function loadDuration64(minutes){
+ const hours=Math.floor(minutes/60), rest=minutes%60;
+ return hours?hours+' t'+(rest?' '+rest+' min':''):rest+' min';
+}
+function loadDaysModel64(recent, date){
+ return Array.from({length:7},(_,index)=>{
+  const day=shift(date,index-6);
+  const entries=recent.filter(log=>log.session_date===day&&!log.is_rest_day&&Number(log.actual_minutes)>0);
+  const rated=entries.filter(log=>validRpe64(log.effort));
+  return {day,entries,rated,minutes:total(entries,'actual_minutes'),
+   maxRpe:Math.max(0,...rated.map(log=>validRpe64(log.effort))),au:total(rated,'actual_minutes','effort')};
+ });
+}
+function loadFeedback64(days, next, feeling){
+ const hard=days.filter(day=>loadBand64(day.maxRpe)==='hard');
+ const pair=hard.findLast(day=>hard.some(previous=>previous.day===shift(day.day,-1)));
+ const hasTraining=days.some(day=>day.entries.length);
+ let title='Treningsuka så langt',facts='Logg en økt for å få en oppsummering.',questions=[];
+ if(pair){
+  title='To harde dager på rad';
+  facts='Du har logget en hard økt '+dayLabel(shift(pair.day,-1))+' og '+dayLabel(pair.day)+'.';
+  questions=['Hvordan kjentes kroppen etter den andre dagen?','Hvordan opplevde du den andre harde økta?'];
+ }else if(hard.length){
+  title=hard.length===1?'Én hard dag registrert':hard.length+' harde dager registrert';
+  facts='Harde økter er logget '+hard.map(day=>dayLabel(day.day)).join(', ')+'.';
+  questions=['Hvordan kjentes kroppen etter de harde øktene?','Hvilken økt kjentes mest krevende?'];
+ }else if(hasTraining){
+  const rated=days.some(day=>day.rated.length);
+  title=rated?'Ingen harde økter registrert':'Intensitet mangler i øktloggen';
+  facts=rated?'Oversikten bygger på intensiteten som er registrert.':'Øktene vises med varighet. RPE kan legges til i øktloggen.';
+  questions=['Var det noen økter som kjentes hardere enn loggen viser?','Hvordan kjentes de siste øktene?'];
+ }
+ if(next){
+  facts+=' Neste harde økt er planlagt '+(next.session_date===today?'i dag':dayLabel(next.session_date))+'.';
+  questions=feeling==='Tung'
+   ?['Hva vil du ta opp med treneren før neste økt?','Hvordan vil du beskrive dagsformen til treneren før økta?']
+   :['Hvordan kjennes kroppen før neste harde økt?','Hvordan kjennes beina før den planlagte økta?'];
+ }else if(feeling==='Tung'&&hasTraining){
+  questions=['Hvilken økt satt mest i kroppen?','Hva merket du i kroppen etter den siste økta?'];
+ }
+ return {title,facts,questions};
+}
+async function showLoadQuestion64(questions){
+ const target=$('loadQuestion64'), key=questions.join('|');
+ target.hidden=!questions.length;
+ if(loadPromptKey64===key){
+  target.textContent=questions[loadPromptChoice64]||'';
+  return;
+ }
+ loadPromptKey64=key;loadPromptChoice64=0;
+ target.textContent=questions[0]||'';
+ if(questions.length<2||!window.LanguageModel)return;
+ let model;
+ try{
+  if(await LanguageModel.availability()!=='available'||loadPromptKey64!==key)return;
+  model=await LanguageModel.create();
+  const choice=(await model.prompt('Choose the clearer Norwegian reflection question. Return only 0 or 1. '+JSON.stringify(questions))).trim();
+  if(loadPromptKey64===key&&choice==='1'){
+   loadPromptChoice64=1;target.textContent=questions[1];
+  }
+ }catch{}finally{model?.destroy()}
+}
+function renderTrainingLoad64(recent, showRpe){
+ const days=loadDaysModel64(recent,today);
+ const hardDays=days.filter(day=>loadBand64(day.maxRpe)==='hard').length;
+ const minutes=days.reduce((sum,day)=>sum+day.minutes,0);
+ const max=Math.max(1,...days.map(day=>day.minutes));
+ const activeCount=days.reduce((sum,day)=>sum+day.entries.length,0);
+ const ratedCount=days.reduce((sum,day)=>sum+day.rated.length,0);
+ const au=days.reduce((sum,day)=>sum+day.au,0);
+ $('loadTotal64').innerHTML='<strong>'+loadDuration64(minutes)+'</strong> · '+hardDays+(hardDays===1?' hard dag':' harde dager');
+ $('loadAU64').hidden=!showRpe;
+ $('loadAU64').textContent=(ratedCount?au.toLocaleString('nb-NO')+' AU':'– AU')+' · '+ratedCount+' av '+activeCount+' økter med RPE';
+ const next=plans.filter(plan=>plan.session_date>=today&&loadBand64(validRpe64(plan.planned_rpe))==='hard'&&!linkedLogForPlan(plan.id))
+  .sort((a,b)=>a.session_date.localeCompare(b.session_date))[0];
+ const host=$('loadDays64'), detail=$('loadDay64');
+ const buttons=[];
+ const athleteId=athlete.id;
+ function selectDay(index){
+  const day=days[index];
+  loadSelection64={athleteId,date:day.day};
+  buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+  const title=document.createElement('strong');title.textContent=dayLabel(day.day);
+  detail.replaceChildren(title);
+  for(const log of day.entries){
+   const rpe=validRpe64(log.effort);
+   const row=document.createElement('p');
+   row.textContent=(log.activity||'Trening')+' · '+loadDuration64(Number(log.actual_minutes))+' · '+loadIntensities64[loadBand64(rpe)]+(showRpe&&rpe?' · RPE '+rpe:'');
+   detail.append(row);
+  }
+  if(!day.entries.length){
+   const row=document.createElement('p');row.textContent='Ingen økt logget';detail.append(row);
+  }
+ }
+ days.forEach((day,index)=>{
+  const band=loadBand64(day.maxRpe);
+  const button=document.createElement('button');
+  button.type='button';button.className=day.minutes?band+'64':'empty64';
+  button.style.setProperty('--load-height',Math.max(2,Math.round(day.minutes/max*66))+'px');
+  button.setAttribute('aria-label',dayLabel(day.day)+' · '+(day.minutes?loadDuration64(day.minutes)+' · '+loadIntensities64[band]:'Ingen økt logget'));
+  const mark=document.createElement('i');mark.setAttribute('aria-hidden','true');
+  const label=document.createElement('small');
+  label.textContent=loadWeekdays64[(new Date(day.day+'T12:00:00Z').getUTCDay()+6)%7];
+  button.append(mark,label);button.onclick=()=>selectDay(index);buttons.push(button);
+ });
+ host.replaceChildren(...buttons);
+ const previouslySelected=loadSelection64?.athleteId===athleteId?days.findIndex(day=>day.day===loadSelection64.date):-1;
+ const latestTraining=days.findLastIndex(day=>day.entries.length);
+ selectDay(previouslySelected>=0?previouslySelected:latestTraining>=0?latestTraining:6);
+ const ownCheck=member().role==='athlete';
+ $('loadCheck64').hidden=!ownCheck;
+ const key='training-load-feeling:'+sessionUser.id+':'+athleteId;
+ let feeling='';
+ if(ownCheck){
+  try{
+   const stored=JSON.parse(localStorage.getItem(key));
+   if(stored?.date===today&&loadFeelings64.includes(stored.feeling))feeling=stored.feeling;
+  }catch{}
+ }
+ const choices=[...$('loadCheck64').querySelectorAll('[data-feeling]')];
+ function updateFeedback(){
+  for(const choice of choices)choice.setAttribute('aria-pressed',String(choice.dataset.feeling===feeling));
+  const feedback=loadFeedback64(days,next,feeling);
+  $('loadPattern64').textContent=feedback.title;
+  $('loadFacts64').textContent=feedback.facts;
+  showLoadQuestion64(feedback.questions);
+ }
+ const status=$('loadStatus64');
+ status.hidden=true;
+ for(const choice of choices)choice.onclick=()=>{
+  if(member().role!=='athlete'||athlete.id!==athleteId)return;
+  feeling=choice.dataset.feeling===feeling?'':choice.dataset.feeling;
+  status.hidden=true;
+  try{
+   if(feeling)localStorage.setItem(key,JSON.stringify({date:today,feeling}));
+   else localStorage.removeItem(key);
+  }catch{status.textContent='Dagsformen kunne ikke lagres på denne enheten.';status.hidden=false}
+  updateFeedback();
+ };
+ $('loadTrend64').onclick=()=>{familyPane('progress56');window.scrollTo(0,0)};
+ updateFeedback();
+}
 function homeScreen(){
  renderFamilyWeek62();renderFamilyWeek62(true);
  familyPane('dash56');
@@ -1532,6 +1732,7 @@ function homeScreen(){
  const key='training-details:'+sessionUser.id+':'+athlete.id;
  try{details.checked=localStorage.getItem(key)==='true'}catch{}
  const recent=logs.filter(l=>l.session_date>=shift(today,-6)&&l.session_date<=today).sort((a,b)=>b.session_date.localeCompare(a.session_date)||String(b.created_at||'').localeCompare(String(a.created_at||'')));
+ renderTrainingLoad64(recent,details.checked);
  const week=recent.filter(l=>l.session_date>=monday(today));
  const sessions=week.filter(l=>!l.is_rest_day);
  const mins=total(sessions,'actual_minutes');
