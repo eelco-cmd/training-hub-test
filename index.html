@@ -1,0 +1,1634 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tess Racing · Training Hub TEST</title>
+<style>
+:root{color-scheme:dark;--bg:#111216;--panel:#1d1f25;--border:#34363d;--fg:#f5f5f7;--muted:#adb2bf;--hot:#ec4769;--soft:#89909f}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg)}
+.wrap{width:min(100%,1000px);margin:0 auto;padding:20px 16px 70px}
+header{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 0 25px;border-bottom:1px solid var(--border);margin-bottom:25px}
+small,.muted{color:var(--muted)}h1{font-size:26px;letter-spacing:-.8px;margin:0}h2{font-size:19px;line-height:1.3;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}
+.eyebrow{font-size:11px;color:var(--hot);letter-spacing:1.5px;text-transform:uppercase;font-weight:800}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px;margin-top:16px;min-width:0}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.spread{justify-content:space-between}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.metric{font-size:27px;font-weight:800;letter-spacing:-.6px}.label{font-size:12px;color:var(--muted)}
+button,input,select{font:inherit}button{border:0;border-radius:10px;background:var(--hot);color:white;font-weight:700;padding:10px 14px;cursor:pointer}
+button:disabled{cursor:wait;opacity:.6}button.secondary{background:#343843}button.ghost{background:transparent;border:1px solid #454953}
+input,select{border-radius:10px;background:#14151a;border:1px solid #474a53;color:white;width:100%;padding:11px;margin:6px 0 12px}
+label{font-size:13px;color:#e8e9ed;display:block}.small{font-size:12px;color:var(--muted)}
+.hidden{display:none!important}.item{border-top:1px solid var(--border);padding:11px 0;display:flex;gap:12px;justify-content:space-between;align-items:center}
+.item:first-child{border-top:none}.bars{display:flex;gap:8px;min-width:460px;align-items:end}.week{flex:1;text-align:center;min-width:58px}
+.pair{height:155px;display:flex;gap:4px;align-items:end;justify-content:center;border-bottom:1px solid #5b5d64}.b{width:38%;border-radius:4px 4px 0 0}
+.p{background:#767d8d}.a{background:var(--hot)}.today{outline:1px solid #864358;border-radius:8px;padding:5px 0}
+.scroll{overflow:auto}.switch{display:flex;gap:6px}.switch button{padding:7px 10px;background:#343843}.switch button.active{background:var(--hot)}
+.hero{background:linear-gradient(135deg,#27212b,#211b23 60%,#17191f);border-color:#644554}
+.herohead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.hero .eyebrow{margin-bottom:7px}.heroname{font-size:23px;letter-spacing:-.5px;font-weight:750}
+.reviewChoices{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}
+.reviewChoices button{background:#31333c;font-size:12px;padding:9px 11px}
+.reviewChoices button.active{background:#ec4769}
+.reviewAnswer{white-space:pre-line;font-size:14px;line-height:1.7;padding:14px 16px;background:#13151b;border:1px solid #41434d;border-radius:12px;min-height:74px}
+.miniAction{min-height:44px}
+@media(max-width:600px){.hero .heroname{font-size:21px}.reviewChoices button{flex:1}.switch button{min-height:42px}}
+.calendarDays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:15px 0}
+.calendarDay{border:1px solid #474957;border-radius:12px;background:#24262e;color:#f5f5f7;padding:12px 5px;min-height:90px;display:flex;align-items:center;justify-content:flex-start;flex-direction:column;gap:6px;cursor:pointer}
+.calendarDay.selected{background:#553244;border-color:#f16d8a}
+.calendarDay .dayName{font-weight:600;font-size:11px;color:#bfc1cc}
+.calendarDay .dayDate{font-weight:800;font-size:19px}
+.calendarDay .dayDots{display:flex;gap:4px}
+.calendarDay .dot{width:6px;height:6px;border-radius:100%;background:#8490a2}
+.calendarDay .dot.done{background:#ec4769}
+.calendarDay:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sessionDetail{border:1px solid #444853;border-radius:12px;padding:16px;background:#17191f}
+.sessionDetail h3{font-size:17px}
+@media(max-width:600px){.calendarDays{gap:4px}.calendarDay{min-height:72px;padding:8px 2px}.calendarDay .dayDate{font-size:16px}.calendarDay .dayName{font-size:10px}}
+#notice{font-size:13px;min-height:23px;color:#bce4c6}#error{color:#ff9b9b;min-height:20px}.tag{font-size:11px;padding:3px 8px;border:1px solid #5e6673;border-radius:40px}
+.signin{max-width:420px;margin:35px auto}.todayline{font-size:18px;font-weight:750}
+details{margin-top:10px}summary{cursor:pointer;color:#c5cbd9}
+@media(max-width:600px){.cols{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.metrics>.card{padding:12px 9px;margin-top:10px;border-radius:12px}.metrics>.card .label{font-size:10px;line-height:1.25;min-height:25px}.metrics>.card .metric{font-size:21px;white-space:nowrap}.card{padding:17px}.metric{font-size:24px}.wrap{padding:12px}.item{font-size:13px}h1{font-size:22px}}
+@media(max-width:340px){.metrics{gap:5px}.metrics>.card{padding:10px 6px}.metrics>.card .metric{font-size:18px}.metrics>.card .label{font-size:9px}}
+.session-open{display:flex;align-items:center;gap:9px;border:1px solid #414755;border-radius:9px;background:#252832;color:#fff;width:100%;text-align:left;justify-content:space-between;font-weight:500;margin:7px 0}
+.session-open:hover,.session-open:focus-visible{border-color:#ec4769;background:#34313b}
+.session-open .tag{flex-shrink:0}
+.session-panel{padding:15px;border:1px solid #6b4153;background:#252029;border-radius:12px;margin-top:12px}
+.status-overview{margin-top:12px;background:linear-gradient(125deg,#24232c,#1d1f25 70%);border-color:#55414c}
+.status-overview .metrics{margin-top:8px}
+.status-overview .metrics .card{margin-top:0;padding:13px 14px;background:#181a21}
+.status-track{height:11px;background:#3b3d46;overflow:hidden;border-radius:999px;margin-top:16px}
+.status-fill{height:100%;width:0;background:#ec4769;border-radius:999px;transition:width .2s ease}
+.status-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;flex-wrap:wrap}
+.status-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.status-actions button{min-height:40px}
+@media(max-width:600px){.status-overview{padding:14px}.status-overview .metrics>.card{padding:10px 7px}.status-actions button{flex:1}.status-bottom .small{font-size:11px}}
+.simple-home{margin-top:13px;padding:18px;border-color:#655064;background:linear-gradient(135deg,#28212a,#191b23)}
+.simple-home h2{font-size:21px}.home-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.home-kpi{padding:12px 9px;border:1px solid #43444f;border-radius:12px;background:#191b21}.home-kpi strong{display:block;font-size:24px}
+.home-kpi span{font-size:11px;color:#b9bcc6}.trend-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end;margin-top:13px}
+.trend-col{text-align:center;min-width:0}.trend-bar-wrap{height:75px;display:flex;align-items:end;justify-content:center;background:#171820;border-radius:8px;overflow:hidden}
+.trend-bar{width:70%;min-height:2px;background:#ec4769;border-radius:5px 5px 0 0}.trend-col.partial .trend-bar{background:#a9798b}
+.trend-col .small{font-size:10px}.simple-actions{display:flex;gap:8px;flex-wrap:wrap}
+.simple-actions button{flex:1;min-height:43px}.simple-form{border-top:1px solid #46424b;margin-top:16px;padding-top:15px}
+.intensity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.intensity-grid label{border:1px solid #535461;background:#242631;padding:10px 6px;text-align:center;border-radius:10px;cursor:pointer}
+.intensity-grid label:has(input:checked){border-color:#ef7192;background:#563040}
+.intensity-grid input{width:auto;margin:0 5px 0 0}
+.simple-home .small{line-height:1.5}.simple-home textarea{width:100%;min-height:70px;background:#13151b;border:1px solid #494d57;border-radius:9px;color:#fff;padding:12px;font:inherit}
+#athleteMore{margin-top:12px}#athleteMore>summary{padding:13px 16px;border:1px solid #3c4049;border-radius:12px;background:#202129;color:#e6e6ed;font-weight:650}
+@media(max-width:600px){.simple-home{padding:14px}.home-kpi{padding:9px 6px}.home-kpi strong{font-size:21px}.home-kpi span{font-size:10px}.trend-grid{gap:5px}.intensity-grid{gap:5px}.intensity-grid label{font-size:12px;padding:11px 2px}}
+.athlete-tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;background:#111216;padding:9px 0 10px;margin-top:10px;border-bottom:1px solid #343842}
+.athlete-tabs button{font-size:13px;padding:13px 3px;background:#292b34;border:1px solid #3b3e49;min-width:0}
+.athlete-tabs button.active{background:#ec4769;border-color:#ec4769}
+.athlete-pane{min-height:180px}.athlete-flash{background:#202f27;border:1px solid #51785d;color:#c9f2d4;border-radius:12px;padding:12px 15px;margin:12px 0;font-size:14px;font-weight:600}
+.athlete-pane .simple-form{margin-top:12px}
+@media(max-width:600px){.athlete-tabs{gap:4px;margin:0 -3px;padding:9px 3px}.athlete-tabs button{font-size:12px;padding:12px 1px;border-radius:9px}}
+.step-card{border:1px solid #424451;border-radius:12px;margin:11px 0;padding:13px;background:#1b1c23}
+.step-top{display:flex;align-items:start;justify-content:space-between;gap:10px}
+.step-top label{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:700;min-width:0}
+.step-top input[type=checkbox]{width:22px;height:22px;flex-shrink:0;accent-color:#ec4769;margin:0}
+.step-target{font-size:12px;color:#d1d3dc;margin-top:5px}
+.step-actuals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.step-actuals label{font-size:11px}
+.step-actuals input{margin:4px 0 6px;min-width:0}
+.step-progress{font-size:13px;margin:12px 0;font-weight:650}
+@media(max-width:600px){.step-actuals{grid-template-columns:repeat(2,minmax(0,1fr))}.step-top label{font-size:13px}}
+.session-panel p{margin:8px 0}
+.session-panel .small{white-space:pre-wrap;overflow-wrap:anywhere}
+
+[hidden]{display:none!important}
+@media(max-width:600px){header{padding:6px 0}header h1{font-size:18px;margin:0}header .small,#accountLabel{display:none}#viewSwitch{margin-top:2px!important}#viewSwitch button{padding:5px 10px}}
+#family54{display:none}body.family54 #family54{display:block;max-width:560px;margin:auto}body.family54 header,body.family54 #app>:not(#family54),body.family54 #notice{display:none!important}
+#family54 h1{font-size:clamp(26px,6vw,38px);margin:14px 0}#family54 h2{font-size:20px;margin:18px 0 8px}.top54{display:flex;align-items:baseline;justify-content:space-between}#family54 small{color:var(--muted);font-size:13px}#family54 details{padding:10px 0}#family54 summary{cursor:pointer;min-height:36px}#family54 fieldset{border:0;padding:0;margin:0}#family54 button{min-height:44px}.todayCard{padding:16px 20px;background:var(--panel);border-radius:16px}.todayCard h2{margin-top:0!important}#start54,#save54{width:100%;margin:8px 0}.weekRow{display:grid;width:100%;text-align:left;grid-template-columns:64px 1fr;gap:2px 8px;align-items:center;background:transparent;border-radius:0;border-bottom:1px solid var(--border);color:var(--fg)}.weekRow span{font-size:12px;color:var(--muted)}.weekRow small{grid-column:2}#family54 input[type=radio],#family54 input[type=checkbox]{width:auto}#easy54{display:flex;gap:8px}#easy54 label{padding:8px;background:var(--panel);border-radius:8px}#observations{border-left:2px solid var(--hot);padding-left:12px}#flash54:empty,#ask54:empty{display:none}
+#trend55{margin:18px 0;padding:16px;border:1px solid var(--border);border-radius:16px}#trend55 h2{margin:0}#trend55 h3{font-size:15px;margin:16px 0 7px}.period55,.legend55,#trendRead55{color:var(--muted);font-size:13px}.bars55{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.bars55 button{background:transparent;color:var(--fg);padding:3px 1px;border:1px solid transparent;font:inherit;font-size:12px}.bars55 button[aria-pressed=true]{border-color:#82959d}.stack55{height:65px;display:flex;flex-direction:column-reverse;justify-content:flex-start;align-items:center;margin:3px 0;border-bottom:1px solid var(--border)}.stack55 i{width:45%;background:#66b9ac}.stack55 i.future55,.legend55 .future55{background:repeating-linear-gradient(45deg,#879ecc 0 2px,#293446 2px 5px)}.legend55 i{display:inline-block;width:12px;height:10px;background:#66b9ac;margin:0 3px 0 9px}.legend55 i:first-child{margin-left:0}.efforts55{display:flex;gap:8px;flex-wrap:wrap}.efforts55 span{border-radius:8px;padding:4px 8px;background:var(--panel);font-size:13px}#next55 p{margin:5px 0;font-size:14px}#trendRead55{min-height:2.5em}
+.familyNav,#stats56{display:grid;gap:8px}.familyNav{grid-template-columns:repeat(3,1fr)}.familyNav button{background:var(--panel);color:var(--fg)}.familyNav button[aria-current=page]{background:#af1039;color:white}#stats56{grid-template-columns:repeat(auto-fit,minmax(105px,1fr))}#stats56 div,.planned56{padding:14px;background:var(--panel);border:1px solid var(--border);border-radius:10px}#stats56 strong{display:block;font-size:24px;margin-top:4px}#next55 p{padding:12px;border-bottom:1px solid var(--border)}#home54 [hidden]{display:none!important}body.family54 #family54{max-width:920px}#entry54{max-width:560px;margin:auto}
+body.family54{background:#101014}.family54 #family54{--panel:#1c1c23;--border:#363640}.family54 .top54 strong{font-size:20px;letter-spacing:-.045em}.family54 .top54 strong small{color:#ff7294!important;letter-spacing:.05em}.familyNav{background:#19191f;border:1px solid var(--border);padding:4px;border-radius:14px}.familyNav button{border:0;border-radius:10px;background:transparent;font-weight:700}.familyNav button[aria-current=page],#start54,#save54{background:#be1141;color:#fff}#start54{margin:14px 0 0}.planStats57{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.planStats57>div,#stats56>div,.chart57{border:1px solid var(--border);background:var(--panel);border-radius:14px;padding:15px}.planStats57 strong,#stats56 strong{display:block;font-size:clamp(24px,4vw,34px);line-height:1.2;letter-spacing:-.04em}.planStats57 span{color:var(--muted)}#next55,#week54:not(:empty){border-radius:14px;overflow:hidden;background:var(--panel)}.planRow57{display:flex;align-items:center;justify-content:space-between;padding:14px;gap:8px;border-bottom:1px solid var(--border)}.planRow57 small{display:block}.planRow57 span{flex-shrink:0;font-size:13px}.chart57{margin:10px 0}.chart57 h3{font-size:16px;margin:0 0 12px}.columns57{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.col57{text-align:center;min-width:0}.well57{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:125px;padding-top:21px;box-sizing:content-box}.well57 i{display:block;flex:none;width:55%;max-width:44px;border-radius:5px 5px 0 0;background:#cb1649}.well57 strong{font-size:clamp(10px,2.6vw,13px);white-space:nowrap;line-height:20px}.col57:last-child small{color:#fff!important;font-weight:bold}.col57 small{display:block;margin-top:5px}#week54 .weekRow{padding:12px 14px}@media(max-width:500px){#stats56{grid-template-columns:repeat(2,minmax(0,1fr))}.well57{height:91px}}
+.metric58{display:inline-flex;gap:3px;background:#111116;padding:3px;border-radius:10px;margin-bottom:14px}.metric58 button{background:transparent;color:#d9d9e1;border:0;padding:7px 17px}.metric58 button[aria-pressed=true]{background:#e8e6eb;color:#18181e}.columns57 .col58{min-width:0;padding:2px 0;background:transparent;border:0;color:var(--fg);text-align:center;font:inherit;font-size:12px}.col58[aria-pressed=true]>span:nth-child(2){background:#46434f;border-radius:5px;padding:2px 4px}.col58>small{display:block;min-height:16px;font-size:10px!important}.plot58{height:125px;padding-top:20px;box-sizing:content-box;display:flex;flex-direction:column-reverse;align-items:center;border-bottom:1px solid var(--border);margin-bottom:6px}.plot58 strong{font-size:clamp(10px,2.4vw,13px);line-height:19px;white-space:nowrap}.band58{display:block;flex:none;width:64%;max-width:40px;background:#cf174a}.plot58 i:last-of-type{border-radius:4px 4px 0 0}.band58.b0{background:#77cec2}.band58.b1{background:#efae5e}.band58.b2{background:#ec4d79}.band58.b3{background:#91929f}#legend58{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:12px;margin-top:8px}#legend58 i{display:inline-block;width:9px;height:9px;margin-right:4px}#weekList58{background:var(--panel);border-radius:12px}#load58{margin:10px 0}@media(max-width:500px){.plot58{height:95px}}
+#entry54 [hidden]{display:none!important}#entry54>h1{margin:8px 0 16px}#confirm54{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:clamp(14px,4vw,24px)}#fields54 h2{margin:20px 0 10px;font-size:19px}#dateChoice60,#date54{width:auto;margin:0 0 0 10px}.date60{display:flex;gap:8px;flex-wrap:wrap}.date60 label{display:flex;align-items:center}#picks60{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}#picks60 button,#easy54 label,#draft54,.duration60 button{background:#282832;color:var(--fg);border:1px solid #494951;border-radius:10px;padding:8px 12px}#picks60 button[aria-pressed=true],#easy54 label:has(:checked){border-color:#fafafa}#picks60 button[aria-pressed=true]:before{content:'✓ ';}#activity54{font-size:18px}.duration60{display:flex;align-items:center;gap:12px}.duration60 label{display:flex;align-items:baseline;gap:6px;margin:0}.duration60 input{font:bold 26px system-ui;text-align:center;width:90px;margin:0}.duration60 button{min-width:45px}#easy54{margin:7px 0}#entry54 #save54{margin-top:14px;font-size:17px}#caption54:empty{display:none}
+#ask54:not(:empty){padding:12px 14px;background:#343039;color:#fff;border-radius:8px}#flash54:not(:empty){padding:12px 14px;background:#233a32;color:#edfff7;border-radius:8px}.agenda62{margin-top:18px;padding:14px;background:var(--panel);border:1px solid var(--border);border-radius:14px}#family54 .agenda62 h2{margin:0 0 12px}:is(#days62,#planDays63){display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}:is(#days62,#planDays63) button{min-width:0;padding:6px 0;display:grid;justify-items:center;gap:3px;background:#25252d;color:var(--fg);border:1px solid transparent;border-radius:9px;font-size:12px}:is(#days62,#planDays63) button[aria-pressed=true]{border-color:#f5b7c6;background:#492736}:is(#days62,#planDays63) b{font-size:17px}:is(#days62,#planDays63) [aria-current=date] b{text-decoration:underline;text-underline-offset:3px}:is(#days62,#planDays63) small{height:1em;color:#ffc0d1}.legend62{font-size:12px;color:var(--muted)}:is(#detail62,#planDetail63) p{margin:5px 0}#summary62{border-top:1px solid var(--border);padding-top:9px;margin:9px 0 0}
+</style></head>
+<body><div class="wrap">
+<header><div><div class="eyebrow">Supabase staging · TEST ONLY</div><h1>Training Hub</h1><div class="small">Private training · Athlete and Trainer</div></div>
+<div class="row" id="account" hidden><span id="accountLabel" class="small"></span><button id="logout" class="ghost" type="button">Sign out</button></div></header>
+<div id="auth" class="card signin">
+<h2>Sign in to TEST</h2><p class="small">Use your approved staging account. This environment is separate from the current live app.</p>
+<form id="loginForm">
+<label>Email address<input type="email" id="email" autocomplete="email" required placeholder="name@example.com"></label>
+<label>Password<input type="password" id="password" autocomplete="current-password" minlength="8" required></label>
+<div class="row"><button type="submit" id="login">Sign in</button><button type="button" class="secondary" id="register">Create TEST login</button></div>
+</form><p id="authStatus" class="small" role="status"></p></div>
+<main id="app" class="hidden"><button id="backHome54" type="button" hidden>← Til oversikten</button>
+<section id="family54">
+<div class="top54"><strong>Training Hub <small>TEST</small></strong><details id="accountMenu"><summary>Konto</summary><button id="accountTools"></button><button id="signout54">Logg ut</button></details></div>
+<p id="flash54" role="status"></p>
+<div id="home54"><h1>Min trening</h1><label id="childChoice" hidden>Velg barn<select id="child54"></select></label>
+<nav class="familyNav" aria-label="Treningsoversikt"><button data-pane="dash56">Oversikt</button><button data-pane="plan56">Plan</button><button data-pane="progress56">Utvikling</button></nav>
+<section id="dash56"><button id="start54">Logg økt</button><h2>Denne uken</h2><div id="stats56"></div><label><input type="checkbox" id="details56"> Vis detaljer og RPE</label><section class="agenda62"><h2>Uka samlet</h2><div id="days62" aria-label="Velg dag" role="group"></div><p class="legend62">● Gjennomført　○ Planlagt　H Hvile</p><div id="detail62" aria-live="polite"></div><p id="summary62"></p></section><h2>Økter siste 7 dager</h2><div id="week54"></div><div id="observations" hidden></div><details id="dayNote"><summary>Noe å merke?</summary><form id="noteForm"><label>Hva merket du i dag? <small>Synlig for utøver og foresatte.</small><input id="dayText" required maxlength="160"></label><button>Lagre notat</button></form></details>
+</section>
+<section id="plan56" hidden><form id="planEdit63" class="card" hidden><h2>Endre planlagt økt</h2><label>Aktivitet<input id="pt63" required minlength="2" maxlength="120"></label><label>Dato<input id="pd63" type="date" required></label><label>Minutter<input id="pm63" type="number" min="5" max="480" required></label><label>Planlagt RPE (valgfritt)<input id="pr63" type="number" min="1" max="10"></label><button>Lagre endringer</button> <button type="button" class="ghost" id="cancel63">Avbryt</button><p role="status" id="ps63"></p></form><h2>Plan neste 7 dager</h2><div class="planStats57" id="planStats57"></div><section class="agenda62"><h2>Uka samlet</h2><div class="row"><button id="prev63" class="ghost">← Forrige uke</button><button id="forward63" class="ghost">Neste uke →</button></div><div id="planDays63" aria-label="Velg dag" role="group"></div><p class="legend62">● Gjennomført　○ Planlagt　H Hvile</p><div id="planDetail63" aria-live="polite"></div></section><h2>Kommende økter</h2><div id="next55"></div><button class="ghost" id="planTools56">Åpne treningsplanen</button></section>
+<div id="progress56" hidden><section aria-labelledby="trendTitle55"><h2 id="trendTitle55">Uke for uke</h2><p class="period55" id="period55"></p><section class="chart57"><div class="metric58" aria-label="Velg måltall" role="group"><button data-metric="load">Belastning (AU)</button><button data-metric="time">Tid</button><button data-metric="count">Økter</button></div><h3 id="metricTitle58"></h3><div id="chart58" class="columns57"></div><p id="insight63" aria-live="polite"></p><p class="small" id="loadHelp" hidden>Ukens belastning er summen av minutter × RPE for hver økt med registrert RPE.</p></section><h3 id="listTitle58"></h3><div id="weekList58"></div></section><button class="ghost" id="more54">Se flere treningsdetaljer</button></div></div>
+<div id="entry54" hidden><button class="ghost" id="back54">← Oversikt</button><h1 id="entryTitle"></h1>
+<form id="confirm54" novalidate><fieldset id="fields54"><div class="date60"><label>Dato<select id="dateChoice60"><option value="today">I dag</option><option value="yesterday">I går</option><option value="other">Velg dato</option></select></label><label id="custom60">Treningsdato<input type="date" id="date54" required></label></div>
+<h2 id="what60">Hva trente du?</h2><div id="picks60"></div><label>Aktivitet<input id="activity54" placeholder="Skriv aktivitet" minlength="2" maxlength="120" required></label>
+<details id="describe54"><summary>Beskriv økta med egne ord</summary><label for="words54">Hva gjorde du?</label><textarea id="words54" placeholder="Hockey i går, et kvarter kortere enn vanlig"></textarea><button type="button" id="draft54">Bruk forslag</button></details>
+<h2>Hvor lenge?</h2><div class="duration60"><button type="button" id="less60" aria-label="Trekk fra fem minutter">−5</button><label><input type="number" id="minutes54" min="1" max="480" required aria-label="Varighet i minutter"> min</label><button type="button" id="plus60" aria-label="Legg til fem minutter">+5</button></div>
+<p id="caption54"></p><h2 id="level54"></h2><small id="effortStatus60">Valgfritt · Ikke oppgitt</small><div id="easy54"><label><input type="radio" name="e54" value="3"> Lett</label><label><input type="radio" name="e54" value="5"> Middels</label><label><input type="radio" name="e54" value="8"> Hard</label></div>
+<label><input type="checkbox" id="scale54"> Velg RPE 1–10</label><label id="number54" hidden>Opplevd anstrengelse (RPE)<input type="number" id="rpe54" min="1" max="10"></label>
+<details id="symBox"><summary>Noe å merke?</summary><label>Synlig for utøver og foresatte<input id="sym54" maxlength="160"></label></details></fieldset><p id="ask54" role="status" tabindex="-1"></p><button id="save54" type="submit">Lagre økt</button></form></div></section>
+
+<div class="row spread"><div><div class="eyebrow" id="roleLabel"></div><h2 id="athleteTitle">Training overview</h2></div>
+<div class="row"><label for="athleteSelect" class="small">Athlete</label><select id="athleteSelect" style="width:auto;margin:0;min-width:140px"></select><button class="secondary" id="refresh">Refresh</button></div></div>
+<div class="row" id="viewSwitch" style="margin-top:15px" hidden><span class="small">View as</span><div class="switch" role="group" aria-label="Dashboard view"><button type="button" id="viewAdmin">Admin</button><button type="button" id="viewAthlete">Athlete</button><button type="button" id="viewTrainer">Trainer</button></div></div>
+<p id="viewNotice" class="small" role="status"></p>
+<nav id="athleteTabs" class="athlete-tabs hidden" aria-label="Athlete navigation"><button data-athlete-tab="overview" type="button">Oversikt</button><button data-athlete-tab="log" type="button">Loggfør</button><button data-athlete-tab="plan" type="button">Planlegg</button><button data-athlete-tab="calendar" type="button">Kalender</button></nav>
+<p id="athleteFlash" class="athlete-flash hidden" role="status" tabindex="-1"></p>
+<div id="athleteTabOverview" class="athlete-pane">
+<section class="card simple-home hidden" id="athleteSimpleHome">
+  <div class="row spread"><div><div class="eyebrow">Your training</div><h2 id="simpleHeading">Denne uken</h2></div><span class="tag">TEST</span></div>
+  <p id="familyWeek"></p><ul id="familyDays"></ul><button id="familyLog" type="button">Logg økt</button> <label><input style="width:auto" type="checkbox" id="familyDetail"> Vis detaljer og RPE</label><div id="familyStats" hidden><div class="home-kpis"><div class="home-kpi"><span>Last 28 days</span><strong id="simpleHours">—</strong></div>
+  <div class="home-kpi"><span>Sessions</span><strong id="simpleCount">—</strong></div>
+  <div class="home-kpi"><span>Focused sessions</span><strong id="simpleQuality">—</strong></div></div>
+  <div class="eyebrow">Training over the last weeks</div><div class="trend-grid" id="simpleTrend"></div>
+  <p class="small" id="simpleTrendText" role="status"></p>
+  <p class="small" id="simpleIntensityText"></p></div>
+  
+
+</section></div>
+<div id="athleteTabLog" class="athlete-pane hidden"><div id="athleteQuickLogHost">  <div id="simpleQuick" class="simple-form card">
+    <div class="row spread"><h3 id="simpleFormHeading">Log training</h3><button class="ghost" type="button" id="simpleClose">Close</button></div>
+    <label>Tell the app what you did, or what you plan to do
+      <textarea id="simpleTell" placeholder="Yesterday I did 75 min downhill, hard. Or: Tomorrow 45 min strength, easy."></textarea></label>
+    <button type="button" class="secondary" id="simpleInterpret">Create a draft from my words</button>
+    <p class="small" id="simpleInterpretStatus">This is a local text preview, not an AI model. Always check the details before saving. You can also use your phone's keyboard dictation.</p>
+    <form id="simpleForm"><div class="cols">
+      <label>Date<input type="date" id="simpleDate" required></label>
+      <label>Training<input type="text" id="simpleActivity" minlength="2" maxlength="120" placeholder="Downhill / Technique" required></label>
+      <label>Minutes<input type="number" id="simpleMinutes" min="1" max="480" value="60" required></label>
+      <label id="numericLabel" hidden>RPE 1–10<input id="numericRpe" type="number" min="1" max="10"></label>
+    </div>
+    <div class="intensity-grid" role="group" aria-label="Perceived effort">
+      <label><input type="radio" name="simpleIntensity" value="3">Easy</label>
+      <label><input type="radio" name="simpleIntensity" value="5">Moderate</label>
+      <label><input type="radio" name="simpleIntensity" value="8">Hard</label>
+    </div>
+    <details id="familyNoteBox"><summary>Legg til en plage (valgfritt)</summary><label>Synlig for utøver og foresatte<input id="familyNote" maxlength="160"></label></details><label style="margin-top:13px;display:flex;gap:8px;align-items:center"><input type="checkbox" id="simpleFocused" style="width:auto;margin:0">Focused technique / quality session</label>
+    <p class="small">A quality session can be easy, moderate or hard. Harder is not automatically better.</p>
+    <div class="row"><button type="submit" id="simpleSave">Save training</button><span id="simpleSaveStatus" class="small" role="status"></span></div></form>
+  </div></div><div id="athleteAdvancedLogHost"></div></div>
+<div id="athleteTabPlan" class="athlete-pane hidden"><div id="athleteQuickPlanHost"></div></div>
+<section class="card status-overview" id="statusOverview" aria-label="Training status">
+  <div class="row spread"><div><div class="eyebrow">Training status · this week</div><h2 id="statusHeadline">Your training at a glance</h2></div><span id="statusPeriod" class="tag">Current week</span></div>
+  <p class="small" id="statusSummary" role="status">Loading planned and completed sessions…</p>
+  <div class="metrics">
+<div class="card"><div class="label">Completed</div><div class="metric" id="hours">—</div></div>
+<div class="card"><div class="label">Planned</div><div class="metric" id="plannedHours">—</div></div>
+<div class="card"><div class="label">Sessions</div><div class="metric" id="sessionCount">—</div></div>
+</div>
+  <div class="status-track" role="progressbar" aria-label="Recorded hours as percentage of full-week planned hours" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="statusProgress"><div class="status-fill" id="statusProgressFill"></div></div>
+  <div class="status-bottom"><span id="statusDue" class="small">Planned through today: —</span><span id="statusRemaining" class="small">Upcoming planned: —</span></div>
+  <div class="status-actions"><button id="statusOpenToday" type="button" class="secondary">Today's training</button><button id="statusOpenCalendar" type="button" class="ghost">Weekly calendar</button></div>
+  <p class="small">Recorded time is compared with the full-week plan for orientation, not as an assessment of readiness or session compliance. Older unlinked logs remain included once in completed time.</p>
+</section>
+<div id="athleteTabCalendar" class="athlete-pane hidden"><details id="athleteMore" class="hidden"><summary>More details · Today, calendar, training load and session history</summary>
+<section class="card hero hidden" id="athleteToday">
+  <div class="herohead"><div><div class="eyebrow">Your day</div><div class="heroname" id="todayHeading">Today's training</div><p class="small" id="todayDetails">Loading today's plan…</p></div>
+  <button type="button" class="miniAction" id="todayLog">Log a session</button></div>
+  <div id="todayPlans"></div>
+</section>
+<section class="card hidden" id="athleteCalendar">
+  <div class="row spread"><div><div class="eyebrow">Weekly schedule</div><h2 id="calendarHeading">Training calendar</h2></div><div class="row"><button type="button" class="ghost" id="calendarPrev" aria-label="Previous week">←</button><button type="button" class="secondary" id="calendarNow">This week</button><button type="button" class="ghost" id="calendarNext" aria-label="Next week">→</button></div></div>
+  <div class="calendarDays" id="calendarDays" aria-label="Select a training day"></div>
+  <div class="sessionDetail" id="calendarDetails" role="region" aria-live="polite"></div>
+  <section class="session-panel hidden" id="sessionPanel" aria-label="Selected planned training session">
+    <div class="row spread"><div><div class="eyebrow">Session details</div><h3 id="sessionPanelTitle"></h3></div><button type="button" class="ghost" id="sessionPanelClose" aria-label="Close session details">Close</button></div>
+    <p class="small" id="sessionPanelSummary"></p><p class="small" id="sessionPanelNotes"></p>
+    <div id="sessionStepProgress" class="step-progress"></div>
+    <div id="sessionStepList"></div><div id="sessionStepStatus" class="small" role="status"></div>
+    <div class="row"><button type="button" id="sessionPanelLog">Log this session</button></div>
+    <p class="small" id="sessionPanelHelp"></p>
+    <section class="session-panel hidden" id="reconcilePanel" aria-label="Match existing completed training">
+      <h3>Match an existing training log</h3>
+      <p class="small">Select the actual completed session from this date. This links the existing record to the plan; it does not create a new log or change its duration/RPE.</p>
+      <div id="reconcileCandidates"></div>
+      <div class="row"><button type="button" class="ghost" id="reconcileCancel">Cancel</button></div>
+      <p class="small" id="reconcileStatus" role="status"></p>
+    </section>
+  </section>
+  <p class="small" id="calendarNote">Planned and completed training are shown separately. Recording a session does not automatically mark a plan complete.</p>
+</section>
+
+<section class="card"><div class="row spread"><h2>Training load · weekly overview</h2>
+<div class="switch" role="group" aria-label="Graph units"><button type="button" class="active" id="modeHours">Hours</button><button type="button" id="modeLoad">Load (AU)</button></div></div>
+<div class="small" style="margin:5px 0 14px"><span style="color:#a1a8b8">■</span> Planned &nbsp;&nbsp; <span style="color:#ec4769">■</span> Completed · This week outlined</div>
+<div class="scroll"><div class="bars" id="chart"></div></div>
+<p class="small" id="chartNote">Session load = minutes × RPE. Missing intensity does not count toward AU.</p></section>
+<section class="card hidden" id="athleteReview">
+  <div class="row spread"><div><div class="eyebrow">Training Review · AI Lab</div><h2>Understand your training</h2></div><span class="tag">Private TEST preview</span></div>
+  <p class="small">Explore questions about your training. This first preview calculates answers locally; it is not connected to an AI model yet.</p>
+  <div class="reviewChoices" role="group" aria-label="Training review questions">
+    <button type="button" id="reviewWeek" class="active">My week</button>
+    <button type="button" id="reviewTrend">Compare weeks</button>
+    <button type="button" id="reviewCoach">Ask my coach</button>
+  </div>
+  <div class="reviewAnswer" id="reviewAnswer" role="status"></div>
+  <p class="small">No check-ins, comments, personal identifiers or health information are sent to an AI service. This is not medical or injury-risk advice.</p>
+</section>
+<section class="cols" id="athleteSections">
+<div class="card"><h2>Upcoming training</h2><div id="upcoming" class="small">Loading…</div></div>
+<div class="card" id="checkinSection"><h2>Daily check-in</h2><p class="small">Optional · How did you feel today?</p>
+<form id="checkinForm"><label>Energy (1–5)<select id="energy"><option value="">Not answered</option><option value="1">1 · Very low</option><option value="2">2 · Low</option><option value="3">3 · Okay</option><option value="4">4 · Good</option><option value="5">5 · Great</option></select></label>
+<label>Sleep quality (1–5)<select id="sleep"><option value="">Not answered</option><option value="1">1 · Very poor</option><option value="2">2 · Poor</option><option value="3">3 · Okay</option><option value="4">4 · Good</option><option value="5">5 · Great</option></select></label>
+<button type="submit" id="saveCheckin">Save check-in</button><div class="small" id="checkinStatus" role="status"></div></form>
+<details><summary>Previous check-ins</summary><div id="checkinHistory"></div></details>
+<p class="small">These observations are private and are not shown to trainers. No readiness score is calculated.</p>
+</div>
+</section>
+<section class="card" id="logSection"><h2>Log completed training</h2><p class="small">Record actual training. A prefilled planned session is still saved as a separate activity log, not automatically marked complete.</p><div class="small" id="prefillNotice" role="status"></div><input type="hidden" id="logPlannedId">
+<form id="logForm"><div class="cols"><label>Date<input type="date" id="logDate" required></label>
+<label>Activity<input id="logActivity" maxlength="120" required placeholder="e.g. Downhill / Technique"></label>
+<label>Minutes<input type="number" id="logMinutes" min="1" max="1440" value="60" required></label>
+<label>Effort (RPE 1–10)<input type="number" id="logRpe" min="1" max="10" value="5" required></label></div>
+<button type="submit" id="saveLog">Save completed session</button><span class="small" id="logStatus" role="status"></span></form></section>
+<section class="card" id="athleteHistory"><h2>Recent training</h2><div id="recent" class="small">Loading…</div></section>
+</details></div>
+<section class="card hidden" id="trainerSection"><h2>Trainer · Session overview</h2><p class="small">Assigned athlete training only. Personal daily check-ins are never included.</p><div id="trainerPlanEditor" class="hidden"><h3 id="trainerPlanHeading">Add planned session</h3><form id="trainerPlanForm"><input type="hidden" id="trainerPlanId"><div class="cols">
+<label>Date<input id="trainerPlanDate" type="date" required></label>
+<label>Session title<input id="trainerPlanTitle" minlength="2" maxlength="120" required></label>
+<label>Type<select id="trainerPlanType"><option value="bike">Bike</option><option value="strength">Strength</option><option value="endurance">Endurance</option><option value="mobility">Mobility</option><option value="recovery">Recovery</option><option value="other">Other</option></select></label>
+<label>Duration (min)<input id="trainerPlanMinutes" type="number" min="5" max="480" value="60" required></label>
+<label>Planned RPE<input id="trainerPlanRpe" type="number" min="1" max="10" value="5"></label>
+<label>Source<select id="trainerPlanSource"><option value="school">School</option><option value="club">Club</option><option value="self">Self / parent</option><option value="other">Other</option></select></label>
+</div><label>Notes<input id="trainerPlanNotes" maxlength="1000"></label><div class="row"><button id="trainerPlanSave" type="submit">Save plan</button><button id="trainerPlanCancel" class="ghost" type="button">Cancel edit</button></div><p class="small" id="trainerPlanStatus" role="status"></p></form></div>
+<section class="session-panel hidden" id="trainerStepsPanel">
+  <h3>Exercises &amp; focus areas</h3><p class="small">Add optional details to this saved training session. Use strength sets/reps, downhill technique, or endurance intervals.</p>
+  <div id="trainerStepsList"></div>
+  <form id="trainerStepForm">
+    <div class="cols">
+    <label>Exercise or focus<input id="trainerStepName" maxlength="100" minlength="2" placeholder="e.g. Squat / Line choice / 4-min intervals" required></label>
+    <label>Category<select id="trainerStepCategory"><option value="strength">Strength</option><option value="bike">Downhill / cycling</option><option value="endurance">Endurance</option><option value="mobility">Mobility</option><option value="other">Other</option></select></label>
+    <label>Sets / repetitions of interval<input id="trainerStepSets" type="number" min="1" max="20" placeholder="Optional"></label>
+    <label>Reps per set<input id="trainerStepReps" type="number" min="1" max="100" placeholder="Optional"></label>
+    <label>Weight (kg)<input id="trainerStepWeight" type="number" min="0" max="500" step="0.5" placeholder="Optional"></label>
+    <label>Duration per interval / hold (seconds)<input id="trainerStepSeconds" type="number" min="5" max="36000" placeholder="Optional"></label>
+    </div>
+    <label>Technique, goal or instructions<input id="trainerStepInstructions" maxlength="500" placeholder="e.g. Smooth braking before the turn"></label>
+    <div class="row"><button type="submit" id="trainerStepSave">Add to workout</button><span class="small" id="trainerStepStatus" role="status"></span></div>
+  </form>
+  </section>
+<h3>Planned sessions</h3><div id="trainerPlans"></div><h3 style="margin-top:20px">Completed sessions</h3><div id="trainerLogs"></div></section>
+<section class="card hidden" id="adminSection"><button id="parentOpen" type="button">Foreldreoversikt · Logg for barnet</button><h2>Admin · Athlete management</h2><p class="small">This is an administrator preview. All access remains enforced by Supabase permissions.</p><div id="adminOverview"></div>
+<div class="hidden" id="adminMembersPanel"><h3>Assigned users</h3><div id="adminMembers" class="small">Loading accounts…</div>
+<h3 style="margin-top:22px">Manage coach / viewer</h3>
+<p class="small">Only confirmed TEST accounts can be assigned. Permissions are scoped to the selected athlete.</p>
+<form id="adminMemberForm"><div class="cols"><label>Email<input type="email" id="adminMemberEmail" autocomplete="off" required></label><label>Role<select id="adminMemberRole"><option value="coach">Coach</option><option value="viewer">Viewer</option></select></label></div>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="adminCanPlan" style="width:auto;margin:0">Allow coach to edit training plans</label>
+<button id="adminMemberSave" type="submit" style="margin-top:14px">Grant / update access</button><p id="adminMemberStatus" class="small" role="status"></p></form></div></section>
+</main><div id="notice" role="status"></div><div id="error" role="alert"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+(function(){
+"use strict";
+var URL="https://xeorywvfxkyudsrfyurx.supabase.co", KEY="sb_publishable_bdUkN8XAQ4h5N4b5_EBi-Q_8lDEHIMr";
+var client=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+var $=function(id){return document.getElementById(id)};
+var sessionUser=null,memberships=[],athlete=null,plans=[],logs=[],checkins=[],mode="hours",activeView="athlete",reviewMode="week",athleteTab="overview",calendarStart=null,calendarSelected=null,selectedPlanId=null,sessionSteps=[],exerciseCatalog=[],stepProgress=[];
+var safe=function(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var isoDate=function(d){return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo",year:"numeric",month:"2-digit",day:"2-digit"}).format(d)};
+var today=isoDate(new Date());
+function message(e){$("error").textContent=e&&e.message?e.message:String(e||"");}
+function clearError(){$("error").textContent="";}
+function num(x){var n=Number(x);return Number.isFinite(n)?n:0;}
+function shift(date,delta){var d=new Date(date+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+delta);return d.toISOString().slice(0,10);}
+function monday(date){var d=new Date(date+"T12:00:00Z");return shift(date,-(d.getUTCDay()+6)%7);}
+function weekDates(){var base=monday(today),result=[];for(var j=-5;j<=1;j++)result.push({start:shift(base,j*7),end:shift(base,j*7+6),current:j===0,upcoming:j===1});return result;}
+function total(rows,field,effort){return rows.reduce(function(n,x){return n+Math.max(0,num(x[field]))*(effort?Math.max(0,num(x[effort])):1)},0);}
+function showLoggedIn(on){if(!on){document.body.classList.remove("family54");selectedChild=null;detailMode=false;pending=null;}$("auth").classList.toggle("hidden",on);$("app").classList.toggle("hidden",!on);$("account").hidden=!on;}
+async function signedIn(){
+  clearError();var res=await client.auth.getUser();
+  if(res.error||!res.data.user){sessionUser=null;showLoggedIn(false);return;}
+  sessionUser=res.data.user;$("accountLabel").textContent=sessionUser.email||"Account";
+  var m=await client.from("athlete_memberships").select("athlete_id,role,can_manage_catalog").eq("user_id",sessionUser.id).eq("status","active");
+  if(m.error){showLoggedIn(false);message(m.error);return;}
+  memberships=m.data||[];
+  if(!memberships.length){showLoggedIn(false);$("authStatus").textContent="Account signed in but not yet assigned to an athlete. Ask the staging administrator to grant access.";return;}
+  var ids=memberships.map(function(x){return x.athlete_id});
+  var a=await client.from("athletes").select("id,display_name").in("id",ids);
+  if(a.error){message(a.error);return;}
+  athlete=(a.data||[])[0];
+  var el=$("athleteSelect");el.innerHTML=(a.data||[]).map(function(v){return '<option value="'+safe(v.id)+'">'+safe(v.display_name)+'</option>'}).join("");
+  if(!athlete){showLoggedIn(false);return;}
+  activeView=canSwitchViews()?"admin":(member().role==="coach"||member().role==="viewer"?"trainer":"athlete");
+  showLoggedIn(true);await refresh();
+}
+function member(){return memberships.find(function(x){return athlete&&x.athlete_id===athlete.id})||{};}
+function canSwitchViews(){return memberships.some(function(m){return m.role==="guardian"&&m.can_manage_catalog===true&&m.status!=="revoked";});}
+function canAdmin(){return member().role==="guardian"&&member().can_manage_catalog===true;}
+function canLogTraining(){return member().role==="athlete"||canAdmin();}
+function canPlan(){return member().can_manage_catalog===true;}
+function canSelfPlan(){return member().role==="athlete"||canPlan();}
+function setView(next){
+  var role=member().role;
+  if(!["admin","athlete","trainer"].includes(next))return;
+  // Switching modes is a visual preview only, not an authorization escalation.
+  if(!canSwitchViews()&&(next==="admin"||(role!=="athlete"&&next==="athlete")||(role==="athlete"&&next==="trainer")))return;
+  activeView=next;renderView();
+}
+function familyOverview(){
+ const start=monday(today),end=shift(start,6),items=logs.filter(l=>l.session_date>=start&&l.session_date<=end&&!l.is_rest_day);
+ const upcoming=plans.filter(p=>p.session_date>=today&&!linkedLogForPlan(p.id)).sort((a,b)=>a.session_date.localeCompare(b.session_date))[0];
+ $("familyWeek").textContent=items.length+" registrerte økter · "+total(items,"actual_minutes")+" min"+(upcoming?". Neste: "+upcoming.title+" · "+upcoming.session_date:"");
+ const list=$("familyDays");list.replaceChildren();
+ for(const row of items){const meta=row.family_session_details;const li=document.createElement("li");li.textContent=row.session_date.slice(5)+" · "+row.activity+" · "+row.actual_minutes+" min"+(meta?.author_role==="guardian"?" · Ført av forelder":"")+(meta?.symptom?" · Meldt: "+meta.symptom:"")+($("familyDetail").checked&&row.effort?" · RPE "+row.effort:"");list.appendChild(li)}
+ $("familyStats").hidden=!$("familyDetail").checked;
+ $("numericLabel").hidden=!$("familyDetail").checked;
+ $("simpleForm").querySelector(".intensity-grid").hidden=$("familyDetail").checked;
+}
+function renderView(){
+ const eligible=['guardian','athlete'].includes(member().role);
+ if(selectedChild!==athlete.id){editingPlan63=null;planWeek63=0;$('planEdit63').hidden=true;selectedChild=athlete.id;detailMode=false;pending=null;$('dayText').value='';info('')}
+ document.body.classList.toggle('family54',eligible&&!detailMode);$('backHome54').hidden=!eligible||!detailMode;
+ if(eligible&&!detailMode&&(!pending||$('entry54').hidden))homeScreen();
+ familyOverview();
+  var privileged=canSwitchViews(),role=member().role,own=role==="athlete";
+  $("viewSwitch").hidden=!privileged;
+  if(!privileged){activeView=own?"athlete":"trainer";}
+  var admin=activeView==="admin", trainer=activeView==="trainer", athleteView=activeView==="athlete";
+  $("athleteTabs").classList.toggle("hidden",!athleteView);
+  $("athleteSimpleHome").classList.toggle("hidden",!athleteView);
+  $("statusOverview").classList.toggle("hidden",athleteView);
+  $("athleteMore").classList.toggle("hidden",!athleteView);
+  $("athleteSections").classList.toggle("hidden",!athleteView);
+  $("athleteToday").classList.toggle("hidden",!athleteView);
+  $("athleteCalendar").classList.toggle("hidden",!athleteView);
+  $("athleteReview").classList.toggle("hidden",!athleteView);
+  $("athleteHistory").classList.toggle("hidden",!athleteView);
+  $("trainerSection").classList.toggle("hidden",!trainer);
+  $("adminSection").classList.toggle("hidden",!admin);
+  $("checkinSection").classList.toggle("hidden",!athleteView||!own);
+  $("logSection").classList.toggle("hidden",!athleteView||!canLogTraining());
+  ["admin","athlete","trainer"].forEach(function(v){
+    var id="view"+v[0].toUpperCase()+v.slice(1);
+    $(id).classList.toggle("active",activeView===v);
+    $(id).setAttribute("aria-pressed",String(activeView===v));
+  });
+  $("roleLabel").textContent=(admin?"Admin":trainer?"Trainer":"Athlete")+" view · TEST";
+  $("viewNotice").textContent=privileged&&athleteView&&!own?
+    "Athlete preview · training logs can be entered by the managing guardian. Personal check-ins remain athlete-only.":
+    privileged&&trainer?"Trainer preview · assigned training data only.":
+    admin?"Admin overview · coach and viewer management.":"";
+  if(athleteView)showAthleteTab(athleteTab,{reset:false,scroll:false});
+  if(trainer)renderTrainer();
+  if(admin){renderAdmin();refreshAdminMembers();}
+}
+
+function renderTrainer(){
+  const allowed=canPlan();
+  $("trainerPlanEditor").classList.toggle("hidden",!allowed);
+  renderTrainerSteps();
+  const visible=plans.slice().sort((a,b)=>a.session_date.localeCompare(b.session_date)).slice(0,60);
+  $("trainerPlans").innerHTML=visible.length?visible.map(p=>
+    '<div class="item"><div><strong>'+safe(p.title)+'</strong><div class="small">'+safe(p.session_date)+
+    ' · '+safe(p.session_type)+(p.planned_rpe?' · planned RPE '+safe(p.planned_rpe):'')+
+    '<div class="small">'+safe(planComparison(p))+'</div>'+
+    '</div></div><div class="row"><span class="tag">'+safe(p.planned_minutes)+' min</span>'+
+    (allowed?'<button type="button" class="secondary" data-edit-plan="'+safe(p.id)+'">Edit</button>':'')+'</div></div>'
+  ).join(""):'No plans in selected period.';
+  $("trainerPlans").querySelectorAll("[data-edit-plan]").forEach(b=>b.addEventListener("click",()=>editTrainerPlan(b.dataset.editPlan)));
+  $("trainerLogs").innerHTML=logs.slice(0,30).map(x=>
+    '<div class="item"><div><strong>'+safe(x.activity)+'</strong><div class="small">'+safe(x.session_date)+
+    '</div></div><span class="tag">'+safe(x.actual_minutes)+' min</span></div>'
+  ).join("")||'No completed training.';
+}
+function resetTrainerPlan(){
+  $("trainerPlanForm").reset();
+  $("trainerPlanId").value="";$("trainerPlanDate").value=today;
+  $("trainerPlanMinutes").value="60";$("trainerPlanRpe").value="5";
+  $("trainerPlanHeading").textContent="Add planned session";$("trainerPlanSave").textContent="Save plan";
+  $("trainerStepsPanel").classList.add("hidden");
+}
+function editTrainerPlan(id){
+  if(!canPlan())return;
+  const p=plans.find(x=>x.id===id);if(!p)return;
+  $("trainerPlanId").value=p.id;$("trainerPlanDate").value=p.session_date;
+  $("trainerPlanTitle").value=p.title;$("trainerPlanType").value=p.session_type||"other";
+  $("trainerPlanMinutes").value=p.planned_minutes;
+  $("trainerPlanRpe").value=p.planned_rpe==null?"":p.planned_rpe;
+  $("trainerPlanSource").value=p.source_type||"other";$("trainerPlanNotes").value=p.notes||"";
+  $("trainerPlanHeading").textContent="Edit planned session";$("trainerPlanSave").textContent="Update plan";
+  renderTrainerSteps();
+  $("trainerPlanEditor").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function stepKind(step){
+  return exerciseCatalog.find(x=>x.id===step.exercise_id)||{name:"Exercise",category:"other"};
+}
+function stepsForSession(id){return sessionSteps.filter(x=>x.session_id===id).sort((a,b)=>a.position-b.position);}
+function progressForStep(id){return stepProgress.find(x=>x.step_id===id);}
+function targetText(step,ex){
+  const parts=[];
+  if(step.target_sets)parts.push(step.target_sets+(ex.category==="endurance"?" intervals":" sets"));
+  if(step.target_reps)parts.push(step.target_reps+" reps");
+  if(step.target_weight_kg!=null)parts.push(step.target_weight_kg+" kg");
+  if(step.target_seconds)parts.push(step.target_seconds+" sec"+(step.target_sets?" each":""));
+  return parts.join(" · ")||(ex.category==="bike"?"Technique focus":"Follow coach instructions");
+}
+function actualField(step,field,label,min,max,stepSize){
+  const record=progressForStep(step.id)||{};
+  const value=record[field]==null?"":record[field];
+  return '<label>'+safe(label)+'<input type="number" data-step-actual="'+safe(field)+
+    '" data-step-ref="'+safe(step.id)+'" min="'+min+'" max="'+max+'"'+
+    (stepSize?' step="'+stepSize+'"':'')+' value="'+safe(value)+'" placeholder="Optional"></label>';
+}
+function renderSessionSteps(p){
+  const list=stepsForSession(p.id),own=member().role==="athlete",canComplete=own&&p.session_date<=today;
+  const finished=list.filter(x=>progressForStep(x.id)).length;
+  $("sessionStepProgress").textContent=list.length?finished+" of "+list.length+
+    " exercises / focuses completed":"No detailed exercises added yet. You can still log the session normally.";
+  $("sessionStepList").innerHTML=list.map(x=>{
+    const ex=stepKind(x),record=progressForStep(x.id);
+    const detail=ex.category==="strength"?
+      actualField(x,"actual_sets","Actual sets",1,30)+
+      actualField(x,"actual_reps","Actual reps",1,200)+
+      actualField(x,"actual_weight_kg","Actual weight (kg)",0,500,"0.5"):
+      actualField(x,"actual_seconds","Actual duration (sec)",1,36000)+
+      actualField(x,"actual_sets","Intervals / repeats",1,30);
+    return '<div class="step-card"><div class="step-top"><label>'+
+      (canComplete?'<input type="checkbox" data-step-check="'+safe(x.id)+'"'+
+      (record?' checked':'')+' aria-label="Mark '+safe(ex.name)+' complete">':'')+
+      '<span>'+safe(ex.name)+'</span></label>'+
+      (record?'<span class="tag">Completed</span>':'')+'</div>'+
+      '<div class="step-target">'+safe(targetText(x,ex))+'</div>'+
+      (x.instructions?'<p class="small">'+safe(x.instructions)+'</p>':'')+
+      (canComplete?'<details><summary>Optional actual details</summary><div class="step-actuals">'+
+        detail+'</div><button type="button" class="secondary" data-save-actual="'+safe(x.id)+
+        '">Save details</button></details>':'')+'</div>';
+  }).join("");
+  $("sessionStepList").querySelectorAll("[data-step-check]").forEach(b=>
+    b.addEventListener("change",()=>saveStepProgress(b.dataset.stepCheck,b.checked,false)));
+  $("sessionStepList").querySelectorAll("[data-save-actual]").forEach(b=>
+    b.addEventListener("click",()=>saveStepProgress(b.dataset.saveActual,true,true)));
+}
+function collectStepActuals(stepId){
+  const obj={actual_sets:null,actual_reps:null,actual_weight_kg:null,actual_seconds:null};
+  const card=$("sessionStepList").querySelector('[data-step-check="'+stepId+'"]')?.closest(".step-card");
+  if(!card)return obj;
+  for(const input of card.querySelectorAll('[data-step-ref="'+stepId+'"]')){
+    if(input.value==="")continue;
+    const n=Number(input.value),min=Number(input.min),max=Number(input.max);
+    if(!Number.isFinite(n)||n<min||n>max||
+      (input.dataset.stepActual!=="actual_weight_kg"&&!Number.isInteger(n)))throw Error("Check actual sets, reps, weight and duration");
+    obj[input.dataset.stepActual]=n;
+  }
+  return obj;
+}
+async function saveStepProgress(stepId,checked,withDetails){
+  if(member().role!=="athlete"||!sessionUser)return;
+  const step=sessionSteps.find(x=>x.id===stepId),plan=step&&plans.find(p=>p.id===step.session_id);
+  if(!step||!plan||plan.session_date>today)return;
+  $("sessionStepStatus").textContent="Saving…";clearError();
+  let actuals={};
+  if(withDetails){try{actuals=collectStepActuals(stepId);}catch(e){message(e);$("sessionStepStatus").textContent=e.message;return;}}
+  const result=checked?await client.from("session_step_progress").upsert({
+    step_id:step.id,athlete_id:athlete.id,recorded_by:sessionUser.id,...actuals
+  },{onConflict:"step_id,athlete_id"}):
+    await client.from("session_step_progress").delete().eq("step_id",step.id)
+      .eq("athlete_id",athlete.id).eq("recorded_by",sessionUser.id);
+  if(result.error){message(result.error);$("sessionStepStatus").textContent="Could not save.";return;}
+  if(checked){const old=progressForStep(stepId)||{};stepProgress=stepProgress.filter(x=>x.step_id!==stepId);
+    stepProgress.push({...old,step_id:stepId,completed_at:new Date().toISOString(),...actuals});}
+  else stepProgress=stepProgress.filter(x=>x.step_id!==stepId);
+  $("sessionStepStatus").textContent=checked?"Progress saved.":"Progress unchecked.";
+  showPlanDetail(plan);
+}
+function renderTrainerSteps(){
+  const planId=$("trainerPlanId").value;
+  const allowed=canPlan()&&!!planId;
+  $("trainerStepsPanel").classList.toggle("hidden",!allowed);
+  if(!allowed)return;
+  const list=stepsForSession(planId);
+  $("trainerStepsList").innerHTML=list.length?list.map(x=>{
+    const ex=stepKind(x),complete=progressForStep(x.id);
+    return '<div class="item"><div><strong>'+safe(ex.name)+'</strong><div class="small">'+
+      safe(targetText(x,ex))+(x.instructions?" · "+safe(x.instructions):"")+
+      (complete?" · Completed":"")+'</div></div><button type="button" class="ghost" data-remove-step="'+
+      safe(x.id)+'">Remove</button></div>';
+  }).join(""):'<p class="small">No exercise details yet. Add the first step below.</p>';
+  $("trainerStepsList").querySelectorAll("[data-remove-step]").forEach(b=>
+    b.addEventListener("click",()=>removeTrainerStep(b.dataset.removeStep)));
+}
+async function removeTrainerStep(id){
+  if(!canPlan()||!confirm("Remove this exercise or focus from the plan?"))return;
+  const step=sessionSteps.find(x=>x.id===id);
+  if(!step||step.session_id!==$("trainerPlanId").value)return;
+  const r=await client.from("session_exercises").delete().eq("id",id).eq("athlete_id",athlete.id);
+  if(r.error){message(r.error);return;}
+  await refresh();$("trainerStepStatus").textContent="Removed.";
+}
+
+function renderAdmin(){
+  $("adminMembersPanel").classList.toggle("hidden",!canAdmin());
+  $("adminOverview").innerHTML='<div class="metrics">'+
+    '<div><div class="label">Assigned athletes</div><div class="metric">'+memberships.length+'</div></div>'+
+    '<div><div class="label">Plans loaded</div><div class="metric">'+plans.length+'</div></div>'+
+    '<div><div class="label">Active training logs loaded</div><div class="metric">'+logs.length+'</div></div></div>'+
+    '<p class="small">Selected athlete: '+safe(athlete.display_name)+'. Private check-ins remain athlete-only.</p>';
+}
+async function refreshAdminMembers(){
+  if(!canAdmin()||activeView!=="admin")return;
+  $("adminMembers").textContent="Loading accounts…";
+  const id=athlete.id;
+  const result=await client.rpc("training_admin_members",{p_athlete:id});
+  if(athlete.id!==id||activeView!=="admin")return;
+  if(result.error){$("adminMembers").textContent="Could not load accounts.";message(result.error);return;}
+  const rows=result.data||[];
+  $("adminMembers").innerHTML=rows.map(x=>
+    '<div class="item"><div><strong>'+safe(x.email)+'</strong><div class="small">'+safe(x.role)+' · '+
+    safe(x.status)+(x.can_manage_catalog?' · Planning access':'')+'</div></div>'+
+    (["coach","viewer"].includes(x.role)&&x.status==="active"?
+    '<button type="button" class="ghost" data-revoke-member="'+safe(x.user_id)+'">Revoke</button>':'')+
+    '</div>'
+  ).join("")||'No assigned users.';
+  $("adminMembers").querySelectorAll("[data-revoke-member]").forEach(b=>
+    b.addEventListener("click",()=>revokeMember(b.dataset.revokeMember)));
+}
+async function revokeMember(userId){
+  if(!canAdmin()||!confirm("Revoke this user's access to "+athlete.display_name+"?"))return;
+  const r=await client.rpc("training_admin_revoke",{p_athlete:athlete.id,p_user:userId});
+  if(r.error){message(r.error);return;}
+  $("adminMemberStatus").textContent="Access revoked.";await refreshAdminMembers();
+}
+async function refresh(){
+  clearError();if(!athlete)return;
+  $("notice").textContent="Loading training…";
+  today=isoDate(new Date());if(!$("logPlannedId").value)$("logDate").value=today;
+  var permission=member();
+  $("athleteTitle").textContent=athlete.display_name+" · Training";
+
+  // Limit data transfer to the dashboard history and upcoming window.
+  var start=shift(today,-75),end=shift(today,35);
+  var tasks=[
+    client.from("planned_sessions").select("id,session_date,title,session_type,planned_minutes,planned_rpe,source_type,notes").eq("athlete_id",athlete.id).gte("session_date",start).lte("session_date",end).order("session_date"),
+    client.from("standalone_session_logs").select("id,created_at,planned_session_id,session_date,activity,actual_minutes,effort,status,is_rest_day,quality_focus,created_by,family_session_details(author_role,symptom)").eq("athlete_id",athlete.id).gte("session_date",start).lte("session_date",today).order("session_date",{ascending:false}),
+    client.from("session_exercises").select("id,session_id,exercise_id,position,target_sets,target_reps,target_weight_kg,target_seconds,instructions").eq("athlete_id",athlete.id).order("position"),
+    client.from("training_exercises").select("id,name,category").eq("athlete_id",athlete.id),
+    client.from("session_step_progress").select("step_id,completed_at,actual_sets,actual_reps,actual_weight_kg,actual_seconds").eq("athlete_id",athlete.id)
+  ];
+  if(permission.role==="athlete")tasks.push(
+    client.from("daily_checkins").select("checkin_date,energy,sleep_quality").eq("athlete_id",athlete.id).gte("checkin_date",shift(today,-14)).order("checkin_date",{ascending:false}));
+  const currentId=athlete.id;
+  const hasNotes=['guardian','athlete'].includes(permission.role);
+  if(hasNotes)tasks.push(client.from('training_family_day_notes').select('day,note').eq('athlete_id',currentId).gte('day',shift(today,-7)).order('day',{ascending:false}));
+  var out=await Promise.all(tasks);if(athlete?.id!==currentId)return;
+  dayNotes=hasNotes?out.at(-1).data||[]:[];
+  for(var k=0;k<out.length;k++){if(out[k].error){$("notice").textContent="";message(out[k].error);return;}}
+  plans=out[0].data||[];logs=(out[1].data||[]).filter(function(s){return s.status!=="removed"});
+  sessionSteps=out[2].data||[];exerciseCatalog=out[3].data||[];stepProgress=out[4].data||[];
+  checkins=permission.role==="athlete"?out[5].data||[]:[];render();
+  $("notice").textContent="Updated from Supabase.";
+}
+function completeWeeksBefore(date,count){
+  const currentMonday=monday(date), weeks=[];
+  for(let n=count;n>0;n--){
+    const start=shift(currentMonday,-7*n),end=shift(start,6);
+    const entries=logs.filter(x=>!x.is_rest_day&&x.session_date>=start&&x.session_date<=end);
+    weeks.push({start,end,entries,minutes:total(entries,"actual_minutes")});
+  }
+  return weeks;
+}
+function trainingTrendData(){
+  const currentMonday=monday(today),weeks=completeWeeksBefore(today,4);
+  const currentEntries=logs.filter(x=>!x.is_rest_day&&x.session_date>=currentMonday&&x.session_date<=today);
+  weeks.push({start:currentMonday,end:shift(currentMonday,6),entries:currentEntries,
+    minutes:total(currentEntries,"actual_minutes"),partial:true});
+  return weeks;
+}
+function trendGuidance(weeks){
+  const full=weeks.filter(x=>!x.partial),last=full[full.length-1],
+    baseline=full.slice(-4,-1);
+  // Duration trend is a conversation prompt, not a training-safety verdict.
+  // Never compare an incomplete current week to a complete previous week.
+  if(!last||baseline.length<3)return "More completed weeks are needed for a useful comparison.";
+  const priorAverage=baseline.reduce((sum,w)=>sum+w.minutes,0)/baseline.length;
+  if(priorAverage===0&&last.minutes>0)
+    return "Training has restarted after a period with no recorded sessions. Review the next weeks with your coach and build back gradually.";
+  if(priorAverage>0&&last.minutes>priorAverage*1.5&&last.minutes-priorAverage>=60)
+    return "Last full week was noticeably higher than the preceding three-week average. Check whether this change was intended with your coach.";
+  if(priorAverage>0&&last.minutes<priorAverage*.5&&priorAverage-last.minutes>=60)
+    return "Last full week was much lighter than the preceding weeks. If this was a break, plan the return with your coach.";
+  return "Last completed week was broadly similar to recent recorded training. Remember that technique, recovery and how the sessions felt also matter.";
+}
+function renderSimpleHome(){
+  const start=shift(today,-27),entries=logs.filter(x=>!x.is_rest_day&&x.session_date>=start&&x.session_date<=today);
+  const intensity={easy:0,moderate:0,hard:0,missing:0};
+  entries.forEach(x=>{
+    const r=x.effort==null?null:Number(x.effort);
+    if(r===null||!Number.isFinite(r))intensity.missing++;
+    else if(r<=3)intensity.easy++;
+    else if(r<=6)intensity.moderate++;
+    else intensity.hard++;
+  });
+  const focused=entries.filter(x=>x.quality_focus===true).length;
+  $("simpleHours").textContent=(total(entries,"actual_minutes")/60).toFixed(1)+" h";
+  $("simpleCount").textContent=String(entries.length);
+  $("simpleQuality").textContent=String(focused);
+  const weeks=trainingTrendData(),maximum=Math.max(1,...weeks.map(x=>x.minutes));
+  $("simpleTrend").innerHTML=weeks.map((w,i)=>{
+    const label=w.partial?"This week":w.start.slice(5);
+    return '<div class="trend-col'+(w.partial?' partial':'')+'"><div class="small">'+
+      (w.minutes/60).toFixed(1)+' h</div><div class="trend-bar-wrap"><div class="trend-bar" style="height:'+
+      Math.max(2,Math.round(100*w.minutes/maximum))+'%"></div></div><div class="small">'+
+      safe(label)+(w.partial?' *':'')+'</div></div>';
+  }).join("");
+  $("simpleTrendText").textContent=trendGuidance(weeks)+" * Current week is incomplete. A missing log may also mean missing data.";
+  $("simpleIntensityText").textContent="Last 28 days · Easy "+intensity.easy+" · Moderate "+
+    intensity.moderate+" · Hard "+intensity.hard+
+    (intensity.missing?" · Intensity not recorded "+intensity.missing:"")+
+    ". Focused sessions are counted separately from intensity.";
+}
+function showAthleteTab(tab,options={}){
+  if(!["overview","log","plan","calendar"].includes(tab)||activeView!=="athlete")return false;
+  if(tab==="log"&&!canLogTraining()||tab==="plan"&&!canSelfPlan())return false;
+  athleteTab=tab;
+  const panes={overview:"athleteTabOverview",log:"athleteTabLog",plan:"athleteTabPlan",calendar:"athleteTabCalendar"};
+  for(const [name,id] of Object.entries(panes))$(id).classList.toggle("hidden",name!==tab);
+  $("athleteTabs").querySelectorAll("[data-athlete-tab]").forEach(b=>{
+    const active=b.dataset.athleteTab===tab;
+    b.classList.toggle("active",active);b.setAttribute("aria-current",active?"page":"false");
+    b.disabled=(b.dataset.athleteTab==="log"&&!canLogTraining())||
+      (b.dataset.athleteTab==="plan"&&!canSelfPlan());
+  });
+  if(tab==="log"||tab==="plan"){
+    const mode=tab==="log"?"done":"plan";
+    const host=tab==="log"?$("athleteQuickLogHost"):$("athleteQuickPlanHost");
+    if($("simpleQuick").parentElement!==host)host.appendChild($("simpleQuick"));
+    $("simpleQuick").classList.remove("hidden");
+    if(options.reset!==false||$("simpleForm").dataset.mode!==mode)quickMode(mode);
+    $("logSection").classList.add("hidden");
+  }
+  if(tab==="calendar")$("athleteMore").open=true;
+  if(options.scroll!==false)window.scrollTo({top:0,behavior:"instant"});
+  return true;
+}
+function completeAndReturnHome(text){
+  $("simpleForm").reset();$("simpleTell").value="";
+  $("simpleSaveStatus").textContent="";$("simpleQuick").classList.add("hidden");
+  $("athleteMore").open=false;closePlanDetail();
+  if(activeView==="athlete")showAthleteTab("overview",{reset:false});
+  const flash=$("athleteFlash");flash.textContent=text;
+  flash.classList.remove("hidden");flash.focus({preventScroll:true});
+}
+function quickMode(mode){
+  $("familyNoteBox").hidden=mode==="plan";$("simpleForm").reset();
+  if(mode==="done"&&!canLogTraining())return;
+  if(mode==="plan"&&!canSelfPlan())return;
+  $("simpleQuick").classList.remove("hidden");
+  $("simpleForm").dataset.mode=mode;
+  $("simpleFormHeading").textContent=mode==="plan"?"Plan training":"Log training";
+  $("simpleSave").textContent=mode==="plan"?"Save planned session":"Save completed training";
+  $("simpleDate").value=today;
+  $("simpleActivity").value="";
+  $("simpleMinutes").value="60";
+  $("simpleFocused").checked=false;
+  $("simpleTell").value="";
+  $("simpleSaveStatus").textContent="";
+  $("simpleInterpretStatus").textContent="Describe one session. A draft is created locally; review it before saving. Phone keyboard dictation also works.";
+
+}
+function parseTrainingDescription(description,baseDate,mode){
+  const txt=String(description||"").trim();
+  if(!txt)return {error:"Write a short description of the training first."};
+  const lower=txt.toLowerCase();
+  const m=lower.match(/\b(\d{1,3})\s*(minutes?|mins?|minutter|m)\b/)||
+    lower.match(/\b(\d+(?:[.,]\d+)?)\s*(hours?|hrs?|timer)\b/);
+  let minutes=null;
+  if(m)minutes=Math.round(Number(m[1].replace(",","."))*
+    (/hour|hr|timer/.test(m[2])?60:1));
+  if(minutes!=null&&(minutes<1||minutes>480))minutes=null;
+  const intensity=/\b(hard|tungt|hardt|intens|high)\b/.test(lower)?8:
+    /\b(easy|lett|rolig|low)\b/.test(lower)?3:
+    /\b(moderate|middels|moderat|medium)\b/.test(lower)?5:null;
+  let date=null;
+  if(/\b(yesterday|i går|igår)\b/.test(lower))date=shift(baseDate,-1);
+  else if(/\b(tomorrow|i morgen|imorgen)\b/.test(lower))date=shift(baseDate,1);
+  else if(/\b(today|i dag|idag)\b/.test(lower))date=baseDate;
+  else{
+    const weekdays=["monday|mandag","tuesday|tirsdag","wednesday|onsdag","thursday|torsdag",
+      "friday|fredag","saturday|lørdag|lordag","sunday|søndag|sondag"];
+    const selected=weekdays.findIndex(day=>new RegExp("\\b(?:"+day+")\\b").test(lower));
+    if(selected>=0){
+      const current=(new Date(baseDate+"T12:00:00Z").getUTCDay()+6)%7;
+      let delta=(selected-current+7)%7;
+      if(mode==="done"){delta=delta?delta-7:0;}
+      date=shift(baseDate,delta);
+    }
+  }
+  let title=null,type="other";
+  const types=[
+    {re:/\b(downhill|dh|terrengsykl|sykkel|cycling|bike|mtb|enduro)\b/,title:"Downhill / Cycling",type:"bike"},
+    {re:/\b(strength|styrke|gym|knebøy|squat|weights?)\b/,title:"Strength",type:"strength"},
+    {re:/\b(intervals?|intervaller?|running|jogging|løping|løpetur|cardio|kondisjon)\b/,title:"Endurance",type:"endurance"},
+    {re:/\b(mobility|mobilitet|yoga|stretching)\b/,title:"Mobility",type:"mobility"},
+    {re:/\b(recovery|rest|hvile|restitusjon)\b/,title:"Recovery",type:"recovery"},
+    {re:/\b(hockey|ishockey)\b/,title:"Ice Hockey",type:"other"}
+  ];
+  const match=types.find(x=>x.re.test(lower));if(match){title=match.title;type=match.type;}
+  return {title,minutes,intensity,date,type,mode,quality:/\b(technique|teknikk|focused|fokus|quality|kvalitet)\b/.test(lower)};
+}
+async function applyTrainingDescription(){
+ const words=$("simpleTell").value.trim(),context=athlete.id;
+
+  const parsed=parseTrainingDescription($("simpleTell").value,today,$("simpleForm").dataset.mode);
+  if(parsed.error){$("simpleInterpretStatus").textContent=parsed.error;return;}
+  const date=parsed.date||today;
+  let activity=parsed.title,origin="";
+  if(!activity && window.LanguageModel){
+    try{if(await LanguageModel.availability()==="available"){
+      const model=await LanguageModel.create();
+      try{const result=(await model.prompt("Classify the activity explicitly mentioned. Return exactly one of Strength, Ice Hockey, Football, Downhill / Cycling, Endurance, Mobility, UNKNOWN. Text: "+JSON.stringify(words))).trim();
+      if(["Strength","Ice Hockey","Football","Downhill / Cycling","Endurance","Mobility"].includes(result))activity=result;
+      }finally{model.destroy()}
+    }}catch{}
+  }
+  if(athlete?.id!==context||$("simpleTell").value.trim()!==words||athleteTab!=="log"&&athleteTab!=="plan")return;
+  const same=a=>activity&&(a.toLowerCase()===activity.toLowerCase()||parseTrainingDescription(a,date,"done").title===activity);
+  const matching=plans.filter(p=>p.session_date===date&&same(p.title)&&!linkedLogForPlan(p.id));
+  const last=logs.filter(l=>l.session_date<date&&same(l.activity)).sort((a,b)=>b.session_date.localeCompare(a.session_date))[0];
+  const ref=matching.length===1?matching[0]:last;
+  if(ref){const base=ref.planned_minutes??ref.actual_minutes;
+    parsed.title=ref.title||ref.activity;
+    const delta=words.toLowerCase().match(/(et kvarter|a quarter|\d+\s*(?:minutter|minutes|min))\s*(?:kortere|før|shorter|early)/);
+    parsed.minutes=delta?base-(/kvarter|quarter/.test(delta[1])?15:parseInt(delta[1])):parsed.minutes??base;
+    origin=" Forslag fra "+(ref.title?"plan":"historikk")+" "+ref.session_date+".";
+  }else parsed.title=activity;
+  $("simpleMinutes").value=parsed.minutes>0?parsed.minutes:"";
+  $("simpleActivity").value=parsed.title||"";
+  $("simpleDate").value=date;
+  $("numericRpe").value=parsed.intensity||"";
+  $("simpleForm").querySelectorAll('input[name="simpleIntensity"]').forEach(b=>b.checked=false);
+  if(parsed.title)$("simpleActivity").value=parsed.title;
+
+  if(parsed.date)$("simpleDate").value=parsed.date;
+  if(parsed.intensity){
+    const b=$("simpleForm").querySelector('input[name="simpleIntensity"][value="'+parsed.intensity+'"]');
+    if(b)b.checked=true;
+  }
+  if(parsed.quality)$("simpleFocused").checked=true;
+  const missed=[!parsed.title?"activity":null,!parsed.minutes?"duration":null,
+    !parsed.date?"date":null,!parsed.intensity?"effort":null].filter(Boolean);
+  $("simpleInterpretStatus").textContent=missed.length?
+    "Draft ready. Please confirm "+missed.join(", ")+" before saving.":
+    "Draft ready. Review the details and save when correct.";
+  $("simpleInterpretStatus").textContent+=origin;
+}
+async function saveSimpleTraining(){
+  clearError();
+  if(!sessionUser||!athlete)return;
+  const mode=$("simpleForm").dataset.mode;
+  if(mode==="plan"&&!canSelfPlan()||mode==="done"&&!canLogTraining())return;
+  const date=$("simpleDate").value,title=$("simpleActivity").value.trim();
+  const minutes=Number($("simpleMinutes").value);
+  const effort=Number($("familyDetail").checked?$("numericRpe").value:$("simpleForm").querySelector('input[name="simpleIntensity"]:checked')?.value)||null;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||title.length<2||title.length>120||
+    !Number.isInteger(minutes)||minutes<1||minutes>480||(effort!==null&&(!Number.isInteger(effort)||effort<1||effort>10))||(mode==="plan"&&effort===null)){
+    $("simpleSaveStatus").textContent="Check date, activity, minutes and effort.";return;
+  }
+  if(mode==="done"&&date>today){$("simpleSaveStatus").textContent="Choose Plan for future training.";return;}
+  if(mode==="plan"&&date<today){$("simpleSaveStatus").textContent="Planning is for today or future dates.";return;}
+  const normalize=x=>String(x||"").toLowerCase().replace(/\s+/g," ").trim();
+  const existing=logs.filter(x=>x.session_date===date&&normalize(x.activity)===normalize(title));
+  if(mode==="done"&&existing.length){
+    $("simpleSaveStatus").textContent="This activity is already logged on this date. Open the existing session to review it.";return;
+  }
+  const matchingPlans=plans.filter(x=>x.session_date===date&&normalize(x.title)===normalize(title));
+  if(mode==="done"&&matchingPlans.length>1){
+    $("simpleSaveStatus").textContent="This matches a planned session. Open it in the calendar and log against the plan to avoid duplicates.";return;
+  }
+  if(mode==="plan"&&matchingPlans.length){
+    $("simpleSaveStatus").textContent="This activity is already planned for that date.";return;
+  }
+  $("simpleSave").disabled=true;$("simpleSaveStatus").textContent="Saving…";
+  let response;
+  if(mode==="plan"){
+    const category=/strength|styrke/i.test(title)?"strength":
+      /downhill|cycling|bike|sykkel/i.test(title)?"bike":
+      /endurance|running|interval|kondisjon/i.test(title)?"endurance":
+      /mobility|yoga/i.test(title)?"mobility":"other";
+    response=await client.from("planned_sessions").insert({
+      athlete_id:athlete.id,session_date:date,title,session_type:category,planned_minutes:minutes,
+      planned_rpe:effort,source_type:"self",notes:"",created_by:sessionUser.id
+    }).select("id");
+  }else{
+    const result=await client.rpc("training_family_log",{p_id:crypto.randomUUID(),p_athlete:athlete.id,p_date:date,p_activity:title,p_minutes:minutes,p_effort:effort,p_plan:matchingPlans[0]?.id||null,p_quality:$("simpleFocused").checked,p_symptom:$("familyNote").value.trim()});
+    response={error:result.error,data:result.data?[result.data]:[]};
+  }
+  $("simpleSave").disabled=false;
+  if(response.error){message(response.error);$("simpleSaveStatus").textContent="Could not save.";return;}
+  if(!response.data||response.data.length!==1){$("simpleSaveStatus").textContent="No session saved.";return;}
+  const successMessage=mode==="plan"?"Training planned and saved.":"Training saved — your overview is updated.";
+  await refresh();
+  completeAndReturnHome(successMessage);
+}
+function renderStatus(wLogs,wPlans,weekStart,weekEnd){
+  const loggedMinutes=total(wLogs,"actual_minutes");
+  const plannedMinutes=total(wPlans,"planned_minutes");
+  const duePlans=wPlans.filter(x=>x.session_date<=today);
+  const futurePlans=wPlans.filter(x=>x.session_date>today);
+  const dueMinutes=total(duePlans,"planned_minutes");
+  const futureMinutes=total(futurePlans,"planned_minutes");
+  const explicitLinks=wPlans.filter(p=>linkedLogForPlan(p.id)).length;
+  const possibleMatches=wPlans.filter(p=>!linkedLogForPlan(p.id)&&unlinkedPossibleMatches(p).length).length;
+  const percent=plannedMinutes?Math.round(100*loggedMinutes/plannedMinutes):0;
+  const format=m=>(m/60).toFixed(1)+" h";
+  $("statusHeadline").textContent=athlete.display_name+" · Weekly overview";
+  $("statusPeriod").textContent=weekStart+" – "+weekEnd;
+  $("statusSummary").textContent=wLogs.length+" logged session"+(wLogs.length===1?"":"s")+
+    " · "+wPlans.length+" planned · "+explicitLinks+" explicitly linked"+
+    (possibleMatches?" · "+possibleMatches+" possible history matches":"");
+  $("statusDue").textContent="Planned through today: "+format(dueMinutes);
+  $("statusRemaining").textContent="Future planned: "+futurePlans.length+" session"+
+    (futurePlans.length===1?"":"s")+" · "+format(futureMinutes);
+  $("statusProgressFill").style.width=Math.min(100,Math.max(0,percent))+"%";
+  $("statusProgress").setAttribute("aria-valuenow",String(Math.min(100,Math.max(0,percent))));
+  $("statusProgress").setAttribute("aria-valuetext",percent+"% of planned weekly hours recorded; full week may be unfinished");
+}
+function render(){
+  var mondayThis=monday(today),sundayThis=shift(mondayThis,6);
+  var wLogs=logs.filter(function(x){return x.session_date>=mondayThis&&x.session_date<=sundayThis&&!x.is_rest_day});
+  var wPlans=plans.filter(function(x){return x.session_date>=mondayThis&&x.session_date<=sundayThis});
+  $("hours").textContent=(total(wLogs,"actual_minutes")/60).toFixed(1)+" h";
+  $("plannedHours").textContent=(total(wPlans,"planned_minutes")/60).toFixed(1)+" h";
+  $("sessionCount").textContent=String(wLogs.length);
+  renderStatus(wLogs,wPlans,mondayThis,sundayThis);
+  renderSimpleHome();
+  renderChart();renderUpcoming();renderRecent();renderCheckins();renderToday();renderCalendar();renderReview();renderView();
+}
+
+function renderToday(){
+  const sessions=plans.filter(p=>p.session_date===today);
+  const done=logs.filter(x=>x.session_date===today&&!x.is_rest_day);
+  const weekday=new Intl.DateTimeFormat("en",{timeZone:"Europe/Oslo",weekday:"long",month:"short",day:"numeric"}).format(new Date());
+  $("todayHeading").textContent=weekday;
+  $("todayDetails").textContent=sessions.length?
+    sessions.length+" session"+(sessions.length!==1?"s":"")+" planned · "+Math.round(total(sessions,"planned_minutes"))+" minutes":
+    "No training planned today.";
+  $("todayPlans").innerHTML=sessions.map(p=>'<button type="button" class="session-open" data-today-plan="'+safe(p.id)+'"><span><strong>'+safe(p.title)+'</strong><span class="small" style="display:block">'+safe(p.session_type)+'</span></span><span class="tag">'+safe(p.planned_minutes)+' min</span></button>').join("");
+  $("todayPlans").querySelectorAll("[data-today-plan]").forEach(b=>b.addEventListener("click",()=>openPlanDetail(b.dataset.todayPlan)));
+  if(done.length)$("todayPlans").innerHTML+='<p class="small">'+done.length+
+    ' completed session'+(done.length===1?'':'s')+' logged today.</p>';
+  $("todayLog").classList.toggle("hidden",!canLogTraining());
+}
+function calendarModel(start){
+  const days=[];
+  for(let d=0;d<7;d++){
+    const date=shift(start,d);
+    days.push({
+      date:date,
+      plans:plans.filter(p=>p.session_date===date),
+      logs:logs.filter(x=>x.session_date===date)
+    });
+  }
+  return days;
+}
+function renderCalendar(){
+  if(!calendarStart)calendarStart=monday(today);
+  if(!calendarSelected||calendarSelected<calendarStart||calendarSelected>shift(calendarStart,6)){
+    calendarSelected=calendarStart===monday(today)?today:calendarStart;
+  }
+  const days=calendarModel(calendarStart);
+  $("calendarHeading").textContent=days[0].date+" – "+days[6].date;
+  $("calendarDays").innerHTML=days.map((day,index)=>{
+    const dateNumber=Number(day.date.slice(8));
+    const dayLabel=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][index];
+    const dots=day.plans.slice(0,2).map(()=>'<span class="dot"></span>').join("")+
+       day.logs.slice(0,2).map(()=>'<span class="dot done"></span>').join("");
+    return '<button type="button" class="calendarDay'+(day.date===calendarSelected?' selected':'')+
+      '" data-calendar-date="'+safe(day.date)+'" aria-pressed="'+(day.date===calendarSelected?'true':'false')+
+      '" aria-label="'+dayLabel+' '+safe(day.date)+', '+day.plans.length+' planned, '+day.logs.length+
+      ' logged"><span class="dayName">'+dayLabel+'</span><span class="dayDate">'+dateNumber+
+      '</span><span class="dayDots">'+dots+'</span></button>';
+  }).join("");
+  $("calendarDays").querySelectorAll("[data-calendar-date]").forEach(button=>
+    button.addEventListener("click",()=>{calendarSelected=button.dataset.calendarDate;renderCalendar();}));
+  renderCalendarDetails(days.find(x=>x.date===calendarSelected));
+}
+function renderCalendarDetails(day){
+  if(!day)return;
+  const planned=day.plans.map(p=>'<button type="button" class="session-open" data-open-plan="'+safe(p.id)+
+    '" aria-label="View '+safe(p.title)+' session details"><span><strong>'+safe(p.title)+
+    '</strong><span class="small" style="display:block">'+safe(p.session_type)+' · '+safe(p.source_type||"Other")+
+    '</span></span><span class="tag">'+safe(p.planned_minutes)+' min</span></button>').join("");
+  const logged=day.logs.map(x=>'<div class="item"><div><strong>'+safe(x.activity)+'</strong><div class="small">'+
+    (x.is_rest_day?'Rest day':x.planned_session_id?'Completed · linked to plan':'Completed · unlinked')+'</div></div><span class="tag">'+
+    safe(x.actual_minutes)+' min logged'+(x.effort?' · RPE '+safe(x.effort):'')+'</span></div>').join("");
+  $("calendarDetails").innerHTML='<h3>'+safe(day.date)+'</h3>'+
+    '<div class="eyebrow" style="margin-top:12px">Planned</div>'+(planned||'<p class="small">No planned sessions.</p>')+
+    '<div class="eyebrow" style="margin-top:16px">Logged</div>'+(logged||'<p class="small">No completed sessions recorded.</p>');
+  $("calendarDetails").querySelectorAll("[data-open-plan]").forEach(b=>
+    b.addEventListener("click",()=>openPlanDetail(b.dataset.openPlan)));
+  if(selectedPlanId){
+    const p=plans.find(x=>x.id===selectedPlanId&&x.session_date===day.date);
+    if(p)showPlanDetail(p);
+    else closePlanDetail();
+  }
+}
+function showPlanDetail(p){
+  selectedPlanId=p.id;
+  $("sessionPanel").classList.remove("hidden");
+  $("sessionPanelTitle").textContent=p.title;
+  const summary=[p.session_date,p.session_type,p.planned_minutes+" min planned",
+    p.planned_rpe?"Planned RPE "+p.planned_rpe:null,p.source_type].filter(Boolean);
+  $("sessionPanelSummary").textContent=summary.join(" · ")+"\n"+planComparison(p);
+  $("sessionPanelNotes").textContent=p.notes&&p.notes.trim()?
+    "Coach notes / focus:\n"+p.notes.trim():"No exercise details or focus notes have been added yet.";
+  const linked=linkedLogForPlan(p.id);
+  const canLog=canLogTraining()&&p.session_date<=today&&
+    (!!linked||!unlinkedPossibleMatches(p).length);
+  $("sessionPanelLog").classList.toggle("hidden",!canLog);
+  renderSessionSteps(p);
+  $("sessionPanelLog").textContent=linked?"Update completed session":"Log this session";
+  renderReconciliation(p);
+  $("sessionPanelHelp").textContent=!canLogTraining()?
+    "Preview only: this account cannot record training.":
+    p.session_date>today?"You can log this workout after its scheduled date.":
+    linked?"Completed session linked. Update without creating another log.":
+    unlinkedPossibleMatches(p).length?
+    "A separate log with the same date and activity already exists. This plan must be reconciled rather than logged twice.":
+    "Logging this workout creates one linked completed entry; exercise check-offs stay separate.";
+}
+function closePlanDetail(){
+  selectedPlanId=null;
+  $("sessionPanel").classList.add("hidden");
+  $("reconcilePanel").classList.add("hidden");
+}
+function openPlanDetail(id){
+  const p=plans.find(x=>x.id===id);
+  if(!p)return;
+  calendarStart=monday(p.session_date);
+  calendarSelected=p.session_date;
+  renderCalendar();
+  showPlanDetail(p);
+  showAthleteTab("calendar");
+  $("sessionPanel").scrollIntoView({behavior:"instant",block:"nearest"});
+}
+function unlinkedPossibleMatches(p){
+  const sameDay=logs.filter(x=>x.session_date===p.session_date&&!x.planned_session_id&&!x.is_rest_day);
+  const normalize=x=>String(x||"").toLowerCase().replace(/\s+/g," ").trim();
+  return sameDay.filter(x=>normalize(x.activity)===normalize(p.title));
+}
+function candidatesForPlan(p){
+  return logs.filter(x=>x.session_date===p.session_date&&!x.planned_session_id&&!x.is_rest_day);
+}
+function renderReconciliation(p){
+  const panel=$("reconcilePanel");
+  panel.classList.add("hidden");
+  if(!canAdmin()||linkedLogForPlan(p.id))return;
+  const candidates=candidatesForPlan(p);
+  if(!candidates.length)return;
+  panel.classList.remove("hidden");
+  $("reconcileStatus").textContent="";
+  $("reconcileCandidates").innerHTML=candidates.map(x=>
+    '<div class="item"><div><strong>'+safe(x.activity)+'</strong><div class="small">'+
+    safe(x.session_date)+' · '+safe(x.actual_minutes)+' min'+
+    (x.effort!=null?' · RPE '+safe(x.effort):'')+
+    '</div></div><button type="button" class="secondary" data-link-log="'+safe(x.id)+
+    '">Link to this plan</button></div>'
+  ).join("");
+  $("reconcileCandidates").querySelectorAll("[data-link-log]").forEach(button=>
+    button.addEventListener("click",()=>reconcileExistingLog(p.id,button.dataset.linkLog)));
+}
+async function reconcileExistingLog(planId,logId){
+  if(!canAdmin())return;
+  const p=plans.find(x=>x.id===planId),l=logs.find(x=>x.id===logId);
+  if(!p||!l||l.planned_session_id||l.session_date!==p.session_date||linkedLogForPlan(p.id))return;
+  if(!confirm('Link existing log "'+l.activity+'" ('+l.actual_minutes+
+    ' min) to planned session "'+p.title+'"? This will NOT create another training log.'))return;
+  $("reconcileStatus").textContent="Linking existing log…";
+  const response=await client.rpc("training_link_existing_log",{p_plan_id:planId,p_log_id:logId});
+  if(response.error){message(response.error);$("reconcileStatus").textContent="Could not link this log.";return;}
+  await refresh();
+  $("reconcileStatus").textContent="";
+}
+function linkedLogForPlan(id){
+  return logs.find(x=>x.planned_session_id===id&&!x.is_rest_day)||null;
+}
+function planComparison(p){
+  const linked=linkedLogForPlan(p.id);
+  if(!linked)return unlinkedPossibleMatches(p).length?
+    "Possible existing unlinked log — review before linking":"Not logged against this plan";
+  const delta=Number(linked.actual_minutes)-Number(p.planned_minutes);
+  const diff=delta===0?"On plan":delta>0?"+"+delta+" min":delta+" min";
+  return "Completed "+linked.actual_minutes+" / planned "+p.planned_minutes+" min · "+diff+
+    (linked.effort!=null?" · actual RPE "+linked.effort:"");
+}
+function prefillLogFromPlan(id){
+  if(!canLogTraining())return false;
+  const p=plans.find(x=>x.id===id);
+  if(!p||p.session_date>today||(!linkedLogForPlan(id)&&unlinkedPossibleMatches(p).length))return false;
+  const linked=linkedLogForPlan(p.id);
+  $("logPlannedId").value=p.id;
+  $("logDate").value=linked?linked.session_date:p.session_date;
+  $("logActivity").value=linked?linked.activity:p.title;
+  $("logMinutes").value=linked?linked.actual_minutes:p.planned_minutes;
+  $("logRpe").value=linked?linked.effort||"5":p.planned_rpe||"5";
+  $("prefillNotice").textContent=linked?
+    "Editing a completed session linked to "+p.title+". Saving updates the existing log.":
+    "Linked to "+p.title+". Adjust actual duration and effort before saving.";
+  showAthleteTab("log",{reset:false});
+  $("simpleQuick").classList.add("hidden");
+  $("athleteAdvancedLogHost").appendChild($("logSection"));
+  $("logSection").classList.remove("hidden");
+  $("logActivity").focus({preventScroll:true});
+  return true;
+}
+
+function trainingReviewFacts(){
+  const start=monday(today),end=shift(start,6),prev=shift(start,-7),prevEnd=shift(start,-1);
+  const active=logs.filter(x=>!x.is_rest_day);
+  const current=active.filter(x=>x.session_date>=start&&x.session_date<=end&&x.session_date<=today);
+  const previous=active.filter(x=>x.session_date>=prev&&x.session_date<=prevEnd);
+  const planned=plans.filter(x=>x.session_date>=start&&x.session_date<=end);
+  const present=plans.filter(x=>x.session_date>=start&&x.session_date<=today);
+  const withEffort=current.filter(x=>Number.isFinite(Number(x.effort))&&Number(x.effort)>=1);
+  return {current,previous,planned,present,
+    currentMinutes:total(current,"actual_minutes"),previousMinutes:total(previous,"actual_minutes"),
+    plannedMinutes:total(planned,"planned_minutes"),dueMinutes:total(present,"planned_minutes"),
+    effortCount:withEffort.length,load:total(withEffort,"actual_minutes","effort")};
+}
+function trainingReviewMessage(question,f){
+  const h=v=>(v/60).toFixed(1)+" hours";
+  if(question==="week"){
+    return "This week so far, you've logged "+f.current.length+" training session"+
+      (f.current.length===1?"":"s")+" totalling "+h(f.currentMinutes)+
+      ".\nYour plan for the full week is "+h(f.plannedMinutes)+". Sessions planned through today total "+
+      h(f.dueMinutes)+".\n"+(f.effortCount<f.current.length?
+      "Some sessions have no RPE, so the training-load total is incomplete.":
+      f.current.length?"Logged training load: "+Math.round(f.load)+" AU.":"You can log a session when you've completed it.");
+  }
+  if(question==="trend"){
+    if(!f.current.length&&!f.previous.length)return "There isn't enough recorded training yet to compare these weeks.";
+    const difference=f.currentMinutes-f.previousMinutes;
+    const qualifier=difference===0?"the same duration as":difference>0?"more time than":"less time than";
+    return "Previous full week: "+h(f.previousMinutes)+".\nThis week so far: "+
+      h(f.currentMinutes)+".\nYou've recorded "+qualifier+" last week ("+
+      h(Math.abs(difference))+" difference). This week is not finished, so compare cautiously.";
+  }
+  const prompts=[];
+  if(f.current.length===0)prompts.push("What should I focus on during my next planned session?");
+  if(f.planned.length&&f.currentMinutes<f.dueMinutes)prompts.push("Do we need to update the plan to reflect what I actually completed?");
+  if(f.effortCount<f.current.length)prompts.push("Could we review effort ratings for the sessions I logged?");
+  if(f.current.length>0)prompts.push("Which skill or technique should I prioritise in our next session?");
+  return "Possible questions for your coach:\n• "+(prompts.length?prompts.slice(0,3):[
+    "What did we learn from this week's training?",
+    "Which skill should I focus on next?"
+  ]).join("\n• ");
+}
+function renderReview(){
+  if(!$("reviewAnswer"))return;
+  const facts=trainingReviewFacts();
+  $("reviewAnswer").textContent=trainingReviewMessage(reviewMode,facts);
+  [["Week","week"],["Trend","trend"],["Coach","coach"]].forEach(([name,value])=>{
+    const b=$("review"+name);b.classList.toggle("active",reviewMode===value);
+    b.setAttribute("aria-pressed",String(reviewMode===value));
+  });
+}
+
+function renderChart(){
+  var rows=weekDates().map(function(w){
+    var p=plans.filter(function(x){return x.session_date>=w.start&&x.session_date<=w.end});
+    var a=logs.filter(function(x){return x.session_date>=w.start&&x.session_date<=w.end&&!x.is_rest_day});
+    var pv=mode==="hours"?total(p,"planned_minutes")/60:total(p.filter(function(x){return x.planned_rpe!=null}),"planned_minutes","planned_rpe");
+    var av=mode==="hours"?total(a,"actual_minutes")/60:total(a.filter(function(x){return x.effort!=null}),"actual_minutes","effort");
+    return {week:w,planned:pv,completed:av};
+  });
+  var max=Math.max.apply(null,[1].concat(rows.flatMap(function(r){return [r.planned,r.completed]})));
+  var fmt=function(x){return mode==="hours"?x.toFixed(1)+"h":Math.round(x)+" AU"};
+  $("chart").innerHTML=rows.map(function(r){
+    var plannedHeight=Math.round(r.planned/max*145),actualHeight=Math.round(r.completed/max*145);
+    var label=r.week.current?"This wk":r.week.upcoming?"Next wk":r.week.start.slice(5);
+    return '<div class="week '+(r.week.current?"today":"")+'"><div class="small">'+safe(fmt(r.completed))+'</div>'+
+    '<div class="pair" role="img" aria-label="'+safe(label+": planned "+fmt(r.planned)+", completed "+fmt(r.completed))+'">'+
+    '<div class="b p" style="height:'+plannedHeight+'px"></div><div class="b a" style="height:'+actualHeight+'px"></div></div>'+
+    '<div class="small" style="margin-top:7px">'+safe(label)+'</div><div class="small">'+safe(fmt(r.planned))+' plan</div></div>';
+  }).join("");
+  $("modeHours").classList.toggle("active",mode==="hours");$("modeLoad").classList.toggle("active",mode==="load");
+}
+function renderUpcoming(){
+  var future=plans.filter(function(x){return x.session_date>=today}).slice(0,6);
+  $("upcoming").innerHTML=future.length?future.map(function(x){return '<button type="button" class="session-open" data-upcoming-plan="'+safe(x.id)+'"><span><strong>'+safe(x.title)+'</strong><span class="small" style="display:block">'+safe(x.session_date)+'</span></span><span class="tag">'+safe(x.planned_minutes)+' min</span></button>'}).join(""):'No upcoming training planned.';
+  $("upcoming").querySelectorAll("[data-upcoming-plan]").forEach(b=>b.addEventListener("click",()=>openPlanDetail(b.dataset.upcomingPlan)));
+}
+function renderRecent(){
+  var rows=logs.slice(0,8);
+  $("recent").innerHTML=rows.length?rows.map(function(x){return '<div class="item"><div><strong>'+safe(x.activity)+'</strong><div class="small">'+safe(x.session_date)+(x.planned_session_id?' · Linked to plan':' · Unlinked')+'</div></div><div>'+safe(x.actual_minutes)+' min'+(x.effort?' · RPE '+safe(x.effort):'')+'</div></div>'}).join(""):'No training recorded in this period.';
+}
+function renderCheckins(){
+  var own=member().role==="athlete";if(!own)return;
+  var current=checkins.find(function(x){return x.checkin_date===today});
+  $("energy").value=current&&current.energy!=null?String(current.energy):"";
+  $("sleep").value=current&&current.sleep_quality!=null?String(current.sleep_quality):"";
+  $("checkinStatus").textContent=current?"Saved for today. You can change your answers.":"";
+  $("checkinHistory").innerHTML=checkins.length?checkins.map(function(x){return '<div class="item"><span>'+safe(x.checkin_date)+'</span><span class="small">Energy '+safe(x.energy||"–")+' · Sleep '+safe(x.sleep_quality||"–")+'</span></div>'}).join(""):'No previous check-ins.';
+}
+
+$("trainerStepForm").addEventListener("submit",async function(e){
+  e.preventDefault();clearError();if(!canPlan()||!sessionUser)return;
+  const sessionId=$("trainerPlanId").value;
+  if(!plans.some(x=>x.id===sessionId))return;
+  const name=$("trainerStepName").value.trim(),category=$("trainerStepCategory").value;
+  const optional=(id,min,max,integer=true)=>{
+    const raw=$(id).value;if(raw==="")return null;
+    const n=Number(raw);
+    if(!Number.isFinite(n)||n<min||n>max||(integer&&!Number.isInteger(n)))throw Error("Invalid "+id);
+    return n;
+  };
+  let sets,reps,weight,seconds;
+  try {
+    sets=optional("trainerStepSets",1,20);reps=optional("trainerStepReps",1,100);
+    weight=optional("trainerStepWeight",0,500,false);seconds=optional("trainerStepSeconds",5,36000);
+  }catch(err){message(err);return;}
+  if(name.length<2||name.length>100||!["strength","bike","endurance","mobility","other"].includes(category))return;
+  $("trainerStepSave").disabled=true;$("trainerStepStatus").textContent="Saving…";
+  let exercise=exerciseCatalog.find(x=>x.name.toLowerCase()===name.toLowerCase()&&x.category===category);
+  if(!exercise){
+    const result=await client.from("training_exercises").insert({
+      athlete_id:athlete.id,name,category,created_by:sessionUser.id
+    }).select("id,name,category").single();
+    if(result.error){message(result.error);$("trainerStepSave").disabled=false;$("trainerStepStatus").textContent="Failed to save exercise.";return;}
+    exercise=result.data;
+    exerciseCatalog.push(exercise);
+  }
+  const position=stepsForSession(sessionId).length+1;
+  const result=await client.from("session_exercises").insert({
+    athlete_id:athlete.id,session_id:sessionId,exercise_id:exercise.id,position,
+    target_sets:sets,target_reps:reps,target_weight_kg:weight,target_seconds:seconds,
+    instructions:$("trainerStepInstructions").value.trim()
+  }).select("id").single();
+  $("trainerStepSave").disabled=false;
+  if(result.error){message(result.error);$("trainerStepStatus").textContent="Failed to attach exercise.";return;}
+  $("trainerStepForm").reset();
+  await refresh();
+  $("trainerStepStatus").textContent="Added. You can add another exercise or focus.";
+});
+
+$("trainerPlanCancel").addEventListener("click",()=>{$("trainerPlanStatus").textContent="";resetTrainerPlan();});
+$("trainerPlanForm").addEventListener("submit",async function(e){
+  e.preventDefault();clearError();if(!canPlan()||!sessionUser)return;
+  const id=$("trainerPlanId").value,date=$("trainerPlanDate").value,title=$("trainerPlanTitle").value.trim(),
+    minutes=Number($("trainerPlanMinutes").value),rpeInput=$("trainerPlanRpe").value,
+    rpe=rpeInput===""?null:Number(rpeInput),type=$("trainerPlanType").value,
+    source=$("trainerPlanSource").value,notes=$("trainerPlanNotes").value.trim();
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||title.length<2||title.length>120||
+     !Number.isInteger(minutes)||minutes<5||minutes>480||
+     (rpe!==null&&(!Number.isInteger(rpe)||rpe<1||rpe>10))){
+    $("trainerPlanStatus").textContent="Check session date, title, duration and RPE.";return;
+  }
+  const payload={athlete_id:athlete.id,session_date:date,title:title,session_type:type,
+    planned_minutes:minutes,planned_rpe:rpe,source_type:source,notes:notes};
+  $("trainerPlanSave").disabled=true;$("trainerPlanStatus").textContent="Saving…";
+  const result=id
+    ? await client.from("planned_sessions").update(payload).eq("id",id).eq("athlete_id",athlete.id).select("id")
+    : await client.from("planned_sessions").insert({...payload,created_by:sessionUser.id}).select("id");
+  $("trainerPlanSave").disabled=false;
+  if(result.error){$("trainerPlanStatus").textContent="Save failed.";message(result.error);return;}
+  if(!result.data||result.data.length!==1){$("trainerPlanStatus").textContent="No matching plan updated.";return;}
+  const savedId=result.data[0].id;await refresh();
+  editTrainerPlan(savedId);$("trainerPlanStatus").textContent="Plan saved. You can now add exercises or focus areas.";
+});
+$("adminMemberRole").addEventListener("change",function(){
+  const viewer=this.value==="viewer";$("adminCanPlan").disabled=viewer;
+  if(viewer)$("adminCanPlan").checked=false;
+});
+$("adminMemberForm").addEventListener("submit",async function(e){
+  e.preventDefault();clearError();if(!canAdmin())return;
+  const email=$("adminMemberEmail").value.trim(),role=$("adminMemberRole").value;
+  if(!email||!["coach","viewer"].includes(role))return;
+  $("adminMemberSave").disabled=true;$("adminMemberStatus").textContent="Updating access…";
+  const r=await client.rpc("training_admin_assign",{
+    p_athlete:athlete.id,p_email:email,p_role:role,p_can_plan:role==="coach"&&$("adminCanPlan").checked
+  });
+  $("adminMemberSave").disabled=false;
+  if(r.error){$("adminMemberStatus").textContent="Could not update access.";message(r.error);return;}
+  $("adminMemberEmail").value="";
+  $("adminMemberStatus").textContent="Access updated for confirmed TEST account.";
+  await refreshAdminMembers();
+});
+
+$("loginForm").addEventListener("submit",async function(e){
+  e.preventDefault();clearError();$("login").disabled=true;$("authStatus").textContent="Signing in…";
+  var x=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+  $("login").disabled=false;if(x.error){$("authStatus").textContent="";message(x.error);return;}
+  $("authStatus").textContent="";await signedIn();
+});
+$("register").addEventListener("click",async function(){
+  clearError();$("register").disabled=true;$("authStatus").textContent="Creating account…";
+  var x=await client.auth.signUp({email:$("email").value.trim(),password:$("password").value,options:{emailRedirectTo:location.href}});
+  $("register").disabled=false;
+  if(x.error){message(x.error);$("authStatus").textContent="";return;}
+  $("authStatus").textContent="Check your email for confirmation. A staging administrator must also assign your account to an athlete.";
+});
+$("logout").addEventListener("click",async function(){await client.auth.signOut();sessionUser=null;showLoggedIn(false);$("authStatus").textContent="Signed out.";});
+$("athleteTabs").querySelectorAll("[data-athlete-tab]").forEach(b=>{
+  b.addEventListener("click",()=>{
+    $("athleteFlash").classList.add("hidden");
+    showAthleteTab(b.dataset.athleteTab,{reset:true});
+  });
+});
+$("simpleClose").addEventListener("click",()=>showAthleteTab("overview"));
+$("parentOpen").onclick=()=>{setView("athlete");showAthleteTab("overview");};
+$("familyLog").onclick=()=>showAthleteTab("log");
+$("familyDetail").onchange=familyOverview;
+$("simpleInterpret").addEventListener("click",applyTrainingDescription);
+$("simpleForm").addEventListener("submit",async e=>{e.preventDefault();await saveSimpleTraining();});
+$("refresh").addEventListener("click",refresh);
+$("statusOpenToday").addEventListener("click",function(){
+  if(activeView!=="athlete"&&canSwitchViews())setView("athlete");
+  showAthleteTab("calendar");
+  $("athleteToday").scrollIntoView({behavior:"instant",block:"start"});
+});
+$("statusOpenCalendar").addEventListener("click",function(){
+  if(activeView!=="athlete"&&canSwitchViews())setView("athlete");
+  showAthleteTab("calendar");
+});
+$("calendarPrev").addEventListener("click",function(){calendarStart=shift(calendarStart||monday(today),-7);calendarSelected=calendarStart;renderCalendar();});
+$("calendarNext").addEventListener("click",function(){calendarStart=shift(calendarStart||monday(today),7);calendarSelected=calendarStart;renderCalendar();});
+$("calendarNow").addEventListener("click",function(){calendarStart=monday(today);calendarSelected=today;closePlanDetail();renderCalendar();});
+$("sessionPanelClose").addEventListener("click",closePlanDetail);
+$("reconcileCancel").addEventListener("click",function(){$("reconcilePanel").classList.add("hidden");});
+$("sessionPanelLog").addEventListener("click",function(){if(selectedPlanId)prefillLogFromPlan(selectedPlanId);});
+$("todayLog").addEventListener("click",function(){
+  if(!canLogTraining())return;
+  $("logPlannedId").value="";$("prefillNotice").textContent="";
+  showAthleteTab("log");
+});
+[["reviewWeek","week"],["reviewTrend","trend"],["reviewCoach","coach"]].forEach(function(pair){
+  $(pair[0]).addEventListener("click",function(){reviewMode=pair[1];renderReview();});
+});
+["admin","athlete","trainer"].forEach(function(v){$("view"+v[0].toUpperCase()+v.slice(1)).addEventListener("click",function(){setView(v)});});
+$("athleteSelect").addEventListener("change",async function(e){var id=e.target.value;var found=memberships.some(function(m){return m.athlete_id===id});if(!found)return;athlete={id:id,display_name:e.target.selectedOptions[0].textContent};await refresh()});
+$("modeHours").addEventListener("click",function(){mode="hours";renderChart()});
+$("modeLoad").addEventListener("click",function(){mode="load";renderChart()});
+$("checkinForm").addEventListener("submit",async function(e){
+  e.preventDefault();clearError();if(member().role!=="athlete"||!sessionUser)return;
+  var energy=$("energy").value,sleep=$("sleep").value;
+  if(!energy&&!sleep){$("checkinStatus").textContent="Choose at least one value.";return}
+  $("saveCheckin").disabled=true;$("checkinStatus").textContent="Saving…";
+  var record={athlete_id:athlete.id,checkin_date:today,entered_by:sessionUser.id,
+    energy:energy?Number(energy):null,sleep_quality:sleep?Number(sleep):null};
+  var r=await client.from("daily_checkins").upsert(record,{onConflict:"athlete_id,checkin_date"});
+  $("saveCheckin").disabled=false;if(r.error){message(r.error);$("checkinStatus").textContent="Could not save.";return;}
+  await refresh();$("checkinStatus").textContent="Saved successfully.";
+});
+$("logForm").addEventListener("submit",async function(e){
+  e.preventDefault();clearError();if(!canLogTraining()||!sessionUser)return;
+  const date=$("logDate").value,activity=$("logActivity").value.trim(),
+    min=Number($("logMinutes").value),effort=Number($("logRpe").value);
+  const planId=$("logPlannedId").value||null;
+  const plan=planId?plans.find(p=>p.id===planId):null;
+  if((planId&&!plan)||!/^\d{4}-\d{2}-\d{2}$/.test(date)||date>today||
+    activity.length<2||min<1||min>1440||!Number.isInteger(min)||
+    !Number.isInteger(effort)||effort<1||effort>10){
+    $("logStatus").textContent="Check date, activity, duration and effort.";return;
+  }
+  if(plan&&!linkedLogForPlan(plan.id)&&unlinkedPossibleMatches(plan).length){
+    $("logStatus").textContent="An unlinked log already matches this plan. Reconciliation is required to avoid double counting.";return;
+  }
+  if(plan&&date!==plan.session_date){
+    $("logStatus").textContent="Date must match the plan. Use an unplanned session for another date.";return;
+  }
+  const payload={athlete_id:athlete.id,session_date:date,activity,
+    actual_minutes:min,effort,source_type:"self",is_rest_day:false,status:"active",
+    planned_session_id:planId};
+  $("saveLog").disabled=true;$("logStatus").textContent="Saving…";
+  const existing=planId?linkedLogForPlan(planId):null;
+  const r=existing
+    ?await client.from("standalone_session_logs").update(payload)
+      .eq("id",existing.id).eq("athlete_id",athlete.id).eq("created_by",sessionUser.id).select("id")
+    :await client.from("standalone_session_logs").insert({
+      ...payload,created_by:sessionUser.id
+    }).select("id");
+  $("saveLog").disabled=false;
+  if(r.error){
+    message(r.error);
+    $("logStatus").textContent=r.error.code==="23505"?
+      "This plan already has a completed log. Refresh before editing.":"Save failed.";
+    return;
+  }
+  if(!r.data||r.data.length!==1){
+    $("logStatus").textContent="This log belongs to another account and cannot be edited.";return;
+  }
+  $("logForm").reset();$("logPlannedId").value="";$("prefillNotice").textContent="";
+  await refresh();
+  completeAndReturnHome(existing?"Completed training updated.":"Training saved — your overview is updated.");
+});
+let selectedChild=null, detailMode=false, pending=null, dayNotes=[], busy=false;
+const childName=()=>athlete?.display_name||'utøveren';
+const isParent=()=>member().role==='guardian';
+const dayLabel=d=>new Date(d+'T12:00:00Z').toLocaleDateString('nb-NO',{weekday:'short',day:'numeric',month:'short'});
+let auKey63='';
+async function explainAU63(weeks){
+ const current=weeks[weeks.length-1],span=Math.round((Date.parse(today)-Date.parse(current.start))/86400000);
+ const groups=weeks.slice(-5).map(w=>w.entries.filter(l=>l.session_date<=shift(w.start,span)));
+ const history=groups.slice(0,-1),valid=g=>g.length&&g.every(l=>Number(l.effort)>0);
+ const key=JSON.stringify([athlete.id,today,groups.map(g=>g.map(l=>[l.actual_minutes,l.effort]))]);
+ if(auKey63===key)return;auKey63=key;
+ const out=$('insight63');
+ if(!valid(groups.at(-1))||history.some(g=>!valid(g))){out.textContent='For lite sammenlignbare data. Vi trenger økter med RPE i samme del av hver av de fire foregående ukene og denne uka.';return}
+ const load=g=>total(g,'actual_minutes','effort'),now=load(groups.at(-1)),base=history.reduce((n,g)=>n+load(g),0)/4;
+ if(!base){out.textContent='Tidligere uker har ingen registrert belastning å sammenligne med.';return}
+ const pct=Math.round(100*(now-base)/base),big=Math.abs(pct)>=25;
+ const fact=now.toLocaleString('nb-NO')+' AU hittil mot '+Math.round(base).toLocaleString('nb-NO')+' AU i snitt for samme ukedager de fire foregående ukene.';
+ const diff=pct===0?'Omtrent uendret':Math.abs(pct)+' % '+(pct>0?'høyere':'lavere');
+ const status=big?'Stor '+(pct>0?'økning':'nedgang'):'Under 25 % endring';
+ const options=[status+' · '+diff+'. '+fact,fact+' '+diff+' ('+status.toLowerCase()+').'];
+ out.textContent=options[0];
+ if(!window.LanguageModel)return;
+ let model;try{if(await LanguageModel.availability()!=='available')return;model=await LanguageModel.create();const pick=(await model.prompt('Select the clearer Norwegian weekly summary for a family. Return 0 or 1 only. '+JSON.stringify(options))).trim();if(auKey63===key&&pick==='1')out.textContent=options[1]}catch{}finally{model?.destroy()}
+}
+function drawTrainingPeriod(){
+ const weeks=completeWeeksBefore(today,6);
+ const first=monday(today);
+ const actual=logs.filter(l=>!l.is_rest_day);
+ const current=actual.filter(l=>l.session_date>=first&&l.session_date<=today);
+ weeks.push({start:first,entries:current,minutes:total(current,'actual_minutes')});
+ const number=n=>n.toLocaleString('nb-NO',{maximumFractionDigits:1});
+ const weekLabel=date=>{
+  const thu=shift(date,3),year=thu.slice(0,4);
+  return 'U'+(1+Math.round((Date.parse(date)-Date.parse(monday(year+'-01-04')))/604800000))
+ };
+ $('period55').textContent=dayLabel(weeks[0].start)+' – '+dayLabel(today)+' · Denne uken viser økter hittil.';
+ let metric='load',selected=weeks.length-1;
+ const buttons=[...document.querySelectorAll('[data-metric]')];
+ function renderChart(kind,host){
+  const values=weeks.map(w=>{
+   if(kind==='time')return w.minutes/60;
+   if(kind==='count')return w.entries.length;
+   const rated=w.entries.filter(l=>Number(l.effort)>0);
+   return w.entries.length&&!rated.length?null:total(rated,'actual_minutes','effort')
+  });
+  const peak=Math.max(1,...values);
+  host.replaceChildren(...weeks.map((w,i)=>{
+   const col=document.createElement('button');
+   col.className='col58';
+   const value=values[i],label=value===null?'–':number(value)+(kind==='time'?' t':'');
+   const stack='<i class="band58" style="height:'+100*(value||0)/peak+'%"></i>';
+   col.innerHTML='<span class="plot58">'+stack+'<strong>'+label+'</strong></span><span>'+weekLabel(w.start)+'</span><small>'+(i===weeks.length-1?'Hittil':'')+'</small>';
+   col.type='button';col.setAttribute('aria-pressed',String(i===selected));
+   col.setAttribute('aria-label',weekLabel(w.start)+', '+label+(kind==='load'?' AU':''));
+   col.onclick=()=>{selected=i;for(const item of host.children)item.setAttribute('aria-pressed',String(item===col));renderList()};
+   return col
+  }))
+ }
+ function renderList(){
+  const w=weeks[selected];
+  $('listTitle58').textContent='Økter i uke '+weekLabel(w.start).slice(1);
+  $('weekList58').innerHTML=w.entries.length?w.entries.slice().sort((a,b)=>b.session_date.localeCompare(a.session_date)).map(l=>'<div class="planRow57"><div><strong>'+safe(l.activity)+'</strong><small>'+safe(dayLabel(l.session_date))+'</small></div><span>'+safe(l.actual_minutes)+' min · '+(l.effort?'RPE '+safe(l.effort):'RPE ubesvart')+'</span></div>').join(''):'Ingen økter registrert denne uken.';
+ }
+ function selectMetric(kind){
+  metric=kind;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.metric===metric)));
+  $('metricTitle58').textContent={time:'Treningstid',count:'Gjennomførte økter',load:'Treningsbelastning (AU)'}[kind];
+  $('loadHelp').hidden=kind!=='load';$('insight63').hidden=kind!=='load';
+  renderChart(kind,$('chart58'));renderList()
+ }
+ buttons.forEach(b=>b.onclick=()=>selectMetric(b.dataset.metric));
+ explainAU63(weeks);selectMetric(metric);
+ const open=plans.filter(p=>!linkedLogForPlan(p.id));
+ const next=open.filter(p=>p.session_date>=today&&p.session_date<shift(today,7)).sort((a,b)=>a.session_date.localeCompare(b.session_date));
+ const mins=total(next,'planned_minutes');
+ $('planStats57').innerHTML='<div><span>Planlagt tid</span><strong>'+number(mins/60)+' t</strong></div><div><span>Planlagte økter</span><strong>'+next.length+'</strong></div>';
+ $('next55').replaceChildren(...next.map(p=>{
+  const el=document.createElement('div');el.className='planRow57';
+  el.innerHTML='<div><strong>'+safe(p.title)+'</strong><small>'+safe(dayLabel(p.session_date))+'</small></div><span>'+safe(p.planned_minutes)+' min'+(p.planned_rpe>0?' · RPE '+safe(p.planned_rpe):'')+'</span>';return el
+ }));
+ if(!next.length)$('next55').textContent='Ingen planlagte økter de neste sju dagene.';
+}
+function familyPane(id){
+ for(const button of document.querySelectorAll('.familyNav button')){
+  const active=button.dataset.pane===id;
+  $(button.dataset.pane).hidden=!active;
+  if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
+ }
+}
+for(const button of document.querySelectorAll('.familyNav button'))button.onclick=()=>familyPane(button.dataset.pane);
+$('planTools56').onclick=()=>{advanced54();showAthleteTab('plan')};
+let summaryKey62='';
+async function summarizeWeek62(days){
+ const done=days.reduce((n,d)=>n+d.logs.filter(l=>!l.is_rest_day).length,0);
+ const intro=done===1?'Én økt er registrert denne uka.':done+' økter er registrert denne uka.';
+ const upcoming=days.filter(d=>d.date>=today&&d.plans.length);
+ const facts=upcoming.map(d=>dayLabel(d.date)+' står '+d.plans.map(p=>p.title).join(' og ')+' på planen.');
+ const key=JSON.stringify([athlete.id,today,intro,facts]);
+ if(key===summaryKey62)return;
+ summaryKey62=key;
+ const fallback=upcoming.findIndex(d=>d.plans.length>1);
+ const write=i=>{if(summaryKey62===key)$('summary62').textContent=intro+(facts.length?' '+facts[i]:'')};
+ write(Math.max(0,fallback));
+ if(facts.length<2||!window.LanguageModel)return;
+ let model;
+ try{
+  if(await LanguageModel.availability()!=='available')return;
+  model=await LanguageModel.create();
+  const result=(await model.prompt('Choose one day to highlight for a family planning its week. Prefer a nearby day with several sessions. Reply only with its zero-based index. Days in order, with session counts: '+JSON.stringify(upcoming.map(d=>d.plans.length)))).trim();
+  if(/^[0-6]$/.test(result)&&Number(result)<facts.length)write(Number(result))
+ }catch{}finally{model?.destroy()}
+}
+let planWeek63=0, editingPlan63=null;
+function openPlan63(p){
+ familyPane('plan56');editingPlan63=p.id;
+ $('planEdit63').hidden=false;$('pt63').value=p.title;$('pd63').value=p.session_date;$('pm63').value=p.planned_minutes;$('pr63').value=p.planned_rpe??'';$('ps63').textContent='';$('pt63').focus()
+}
+$('cancel63').onclick=()=>{$('planEdit63').hidden=true;editingPlan63=null};
+$('planEdit63').onsubmit=async e=>{
+ e.preventDefault();if(busy||!editingPlan63)return;
+ const id=editingPlan63,title=$('pt63').value.trim(),date=$('pd63').value,mins=Number($('pm63').value),rpe=$('pr63').value?Number($('pr63').value):null;
+ busy=true;$('ps63').textContent='Lagrer …';
+ try{
+ const result=member().role==='athlete'?await client.rpc('athlete_edit_training_session',{p_athlete:athlete.id,p_id:id,p_kind:'plan',p_title:title,p_date:date,p_minutes:mins,p_rpe:rpe}):await client.from('planned_sessions').update({title,session_date:date,planned_minutes:mins,planned_rpe:rpe}).eq('id',id).eq('athlete_id',athlete.id).select('id').single();
+ if(result.error)throw result.error;
+ await refresh();$('planEdit63').hidden=true;editingPlan63=null;familyPane('plan56');info('Planen er oppdatert.')
+ }catch(err){$('ps63').textContent='Kunne ikke lagre. '+err.message}finally{busy=false}
+};
+$('prev63').onclick=()=>{planWeek63--;renderFamilyWeek62(true)};
+$('forward63').onclick=()=>{planWeek63++;renderFamilyWeek62(true)};
+function renderFamilyWeek62(inPlan=false){
+ const start=shift(monday(today),inPlan?7*planWeek63:0);
+ const days=calendarModel(start).map(d=>({...d,plans:d.plans.filter(p=>!linkedLogForPlan(p.id))}));
+ const host=$(inPlan?'planDays63':'days62');host.replaceChildren();
+ if(inPlan){$('prev63').disabled=planWeek63<=-9;$('forward63').disabled=planWeek63>=4}
+ function selectDay(day,button){
+  for(const b of host.children)b.setAttribute('aria-pressed',String(b===button));
+  const title=document.createElement('strong');title.textContent=dayLabel(day.date);
+  const detail=$(inPlan?'planDetail63':'detail62');detail.replaceChildren(title);
+  function row(text,edit){
+   const p=document.createElement('p');p.textContent=text;
+   if(edit){const b=document.createElement('button');b.type='button';b.className='ghost';b.textContent='Endre';b.setAttribute('aria-label','Endre '+text);b.onclick=edit;p.append(' ',b)}
+   detail.append(p)
+  }
+  for(const l of day.logs)row(l.is_rest_day?'Registrert hviledag':'Gjennomført · '+l.activity+' · '+l.actual_minutes+' min'+(l.effort?' · RPE '+l.effort:' · RPE ubesvart'),!l.is_rest_day&&(member().role==='athlete'||l.created_by===sessionUser.id)?()=>openSession(null,l):null);
+  for(const p of day.plans)row('Planlagt · '+p.title+' · '+p.planned_minutes+' min'+(p.planned_rpe?' · planlagt RPE '+p.planned_rpe:''),canSelfPlan()?()=>openPlan63(p):null);
+  if(!day.logs.length&&!day.plans.length)row('Ingen økter registrert eller planlagt')
+ }
+ for(const [i,d] of days.entries()){
+  const b=document.createElement('button');b.type='button';
+  const done=d.logs.filter(l=>!l.is_rest_day).length,rest=d.logs.some(l=>l.is_rest_day);
+  const label=['Man','Tir','Ons','Tor','Fre','Lør','Søn'][i];
+  b.setAttribute('aria-label',dayLabel(d.date)+', '+done+' gjennomført, '+d.plans.length+' planlagt'+(rest?', registrert hvile':''));
+  if(d.date===today)b.setAttribute('aria-current','date');
+  b.innerHTML='<span>'+label+'</span><b>'+Number(d.date.slice(-2))+'</b><small>'+(done?'●':'')+(d.plans.length?'○':'')+(rest?'H':'')+'</small>';
+  b.onclick=()=>selectDay(d,b);host.append(b)
+ }
+ const index=Math.max(0,days.findIndex(d=>d.date===today));selectDay(days[index],host.children[index]);if(!inPlan)summarizeWeek62(days)
+}
+function homeScreen(){
+ renderFamilyWeek62();renderFamilyWeek62(true);
+ familyPane('dash56');
+ drawTrainingPeriod();
+ pending=null;
+ $('entry54').hidden=true;$('home54').hidden=false;
+ $('accountMenu').open=false;$('dayNote').open=false;
+ $('home54').querySelector('h1').textContent=isParent()?childName()+' sin trening':'Min trening';
+ $('start54').textContent=isParent()?'Logg økt for '+childName():'Logg økt';
+ const details=$('details56');
+ const key='training-details:'+sessionUser.id+':'+athlete.id;
+ try{details.checked=localStorage.getItem(key)==='true'}catch{}
+ const recent=logs.filter(l=>l.session_date>=shift(today,-6)&&l.session_date<=today).sort((a,b)=>b.session_date.localeCompare(a.session_date)||String(b.created_at||'').localeCompare(String(a.created_at||'')));
+ const week=recent.filter(l=>l.session_date>=monday(today));
+ const sessions=week.filter(l=>!l.is_rest_day);
+ const mins=total(sessions,'actual_minutes');
+ const rated=sessions.filter(l=>Number(l.effort)>0);
+ const cards=[['Treningstid',Math.floor(mins/60)+' t'+(mins%60?' '+mins%60+' min':'')],['Økter',sessions.length]];
+ if(details.checked)cards.push(['Registrerte hviledager',new Set(week.filter(l=>l.is_rest_day).map(l=>l.session_date)).size],['Belastning · '+rated.length+'/'+sessions.length+' med RPE',rated.length?total(rated,'actual_minutes','effort')+' AU':'–']);
+ $('stats56').innerHTML=cards.map(([label,value])=>'<div>'+safe(label)+'<strong>'+safe(value)+'</strong></div>').join('');
+ details.onchange=()=>{try{localStorage.setItem(key,String(details.checked))}catch{}homeScreen()};
+ $('week54').replaceChildren();
+ for(const l of recent){
+  const button=document.createElement('button');button.type='button';button.className='weekRow';
+  const meta=l.family_session_details;
+  const author=meta?.author_role==='guardian'?' · Ført av forelder':'';
+  const summary=l.is_rest_day?'Hviledag':l.actual_minutes+' min'+(details.checked?' · '+(l.effort?'RPE '+l.effort:'RPE ubesvart'):'');
+  button.innerHTML='<span>'+safe(dayLabel(l.session_date))+'</span><strong>'+safe(l.activity||'Hvile')+'</strong><small>'+safe(summary+author)+'</small>';
+  button.onclick=()=>openSession(null,l);$('week54').append(button)
+ }
+ if(!recent.length)$('week54').textContent='Ingen registrerte økter de siste sju dagene.';
+ const observations=[...dayNotes.map(n=>({day:n.day,note:n.note})),...logs.filter(l=>l.family_session_details?.symptom).map(l=>({day:l.session_date,note:l.family_session_details.symptom}))].filter(n=>n.day>=shift(today,-7)).sort((a,b)=>b.day.localeCompare(a.day));
+ $('observations').replaceChildren(...observations.map(n=>{const p=document.createElement('p');p.textContent=dayLabel(n.day)+' · '+n.note;return p}));
+ $('observations').hidden=!observations.length;
+ $('childChoice').hidden=$('athleteSelect').options.length<2;
+ $('child54').innerHTML=$('athleteSelect').innerHTML;$('child54').value=athlete.id;
+ $('start54').hidden=!canLogTraining();$('dayNote').hidden=!canLogTraining();
+ $('accountTools').textContent=canAdmin()?'Admin- og trenerverktøy':'Plan og treningsdetaljer';
+}
+function info(msg){$('flash54').textContent=msg}
+function syncDate60(){
+ const date=$('date54').value;
+ $('dateChoice60').value=date===today?'today':date===shift(today,-1)?'yesterday':'other';
+ $('custom60').hidden=$('dateChoice60').value!=='other';
+}
+function suggestions60(){
+ const host=$('picks60');host.replaceChildren();
+ if(!pending||pending.editing)return;
+ const date=$('date54').value,seen=new Set();
+ function add(label,apply,selected){
+  const b=document.createElement('button');b.type='button';b.textContent=label;
+  b.setAttribute('aria-pressed',String(selected));b.onclick=()=>{apply();suggestions60()};host.append(b)
+ }
+ function pick(title,minutes,planId){
+  $('activity54').value=title;$('minutes54').value=minutes||'';pending.planId=planId;
+  $('caption54').textContent='';
+ }
+ for(const p of plans.filter(p=>p.session_date===date&&!linkedLogForPlan(p.id)&&!unlinkedPossibleMatches(p).length)){
+  seen.add(p.title.toLowerCase());
+  add('Planlagt · '+p.title+' · '+p.planned_minutes+' min',()=>pick(p.title,p.planned_minutes,p.id),pending.planId===p.id)
+ }
+ let count=0;
+ for(const l of logs){
+  if(l.is_rest_day||!l.activity||seen.has(l.activity.toLowerCase()))continue;
+  seen.add(l.activity.toLowerCase());
+  add(l.activity,()=>pick(l.activity,l.actual_minutes,null),!pending.planId&&$('activity54').value===l.activity);
+  if(++count===2)break
+ }
+ add('Annen aktivitet',()=>{pick('','',null);$('activity54').focus()},false)
+}
+$('dateChoice60').onchange=()=>{
+ const v=$('dateChoice60').value;$('custom60').hidden=v!=='other';
+ if(v==='other'){$('date54').focus();return}
+ $('date54').value=v==='today'?today:shift(today,-1);
+ pending.planId=null;suggestions60()
+};
+$('date54').onchange=()=>{pending.planId=null;syncDate60();suggestions60()};
+$('activity54').oninput=()=>{if(!pending.editing){pending.planId=null;suggestions60()}};
+for(const [id,delta] of [['less60',-5],['plus60',5]]){
+ $(id).onclick=()=>{$('minutes54').value=Math.min(480,Math.max(1,Number($('minutes54').value)+delta))}
+}
+function openSession(plan,log,draft={}){
+ const editing=!!log,owned=!editing||(!log.is_rest_day&&member().role==='athlete')||log.created_by===sessionUser.id;
+ const title=plan?.title||log?.activity||draft.title||'',date=plan?.session_date||log?.session_date||draft.date||today;
+ pending={id:log?.id||crypto.randomUUID(),planId:plan?.id||log?.planned_session_id||null,editing,owned};
+ $('home54').hidden=true;$('entry54').hidden=false;$('describe54').hidden=editing;$('describe54').open=false;$('words54').value='';$('confirm54').hidden=false;
+ $('entryTitle').textContent=editing?'Registrert økt':isParent()?'Logg økt for '+childName():'Logg økt';
+ $('caption54').textContent=draft.origin||'';
+ $('activity54').value=title;$('date54').value=date;$('date54').max=today;
+ $('minutes54').value=draft.minutes??log?.actual_minutes??plan?.planned_minutes??'';
+ const locked=editing&&!!pending.planId&&member().role!=='athlete';
+ $('activity54').readOnly=locked;$('date54').readOnly=locked;$('dateChoice60').disabled=locked;
+ syncDate60();suggestions60();
+ $('what60').textContent=isParent()?'Hva trente '+childName()+'?':'Hva trente du?';
+ $('level54').textContent=isParent()?'Hvordan sa '+childName()+' at økta føltes?':'Hvordan føltes økta?';
+ const intensity=log?.effort??draft.intensity??null;
+ $('rpe54').value=intensity??'';for(const r of document.querySelectorAll('[name=e54]'))r.checked=Number(r.value)===intensity;
+ $('scale54').checked=!!intensity&&![3,5,8].includes(intensity);setScale();
+ $('sym54').value=log?.family_session_details?.symptom||'';$('symBox').open=!!$('sym54').value;$('symBox').hidden=editing&&!$('sym54').value;$('sym54').readOnly=editing;
+ $('fields54').disabled=!owned;$('save54').hidden=!owned;$('save54').textContent=editing?'Lagre endringer':'Lagre økt';
+ $('ask54').textContent=owned?'':'Ført av en annen bruker.';info('');window.scrollTo(0,0)
+}
+function effortStatus60(){const v=$('scale54').checked?$('rpe54').value:document.querySelector('[name=e54]:checked')?.value;$('effortStatus60').textContent=v?'Valgfritt':'Valgfritt · Ikke oppgitt'}
+$('easy54').onchange=effortStatus60;$('rpe54').oninput=effortStatus60;
+function setScale(){effortStatus60();$('number54').hidden=!$('scale54').checked;$('easy54').hidden=$('scale54').checked}
+$('scale54').onchange=()=>{if($('scale54').checked){$('rpe54').value=document.querySelector('[name=e54]:checked')?.value||$('rpe54').value}else{for(const r of document.querySelectorAll('[name=e54]'))r.checked=r.value===$('rpe54').value}setScale()};
+$('start54').onclick=()=>openSession(null,null);
+$('back54').onclick=()=>{if(!busy)homeScreen()};
+$('draft54').onclick=async()=>{
+ const words=$('words54').value.trim();if(!words){$('ask54').textContent='Beskriv økta med noen få ord.';return}
+ const draftId=pending.id,child=athlete.id,d=parseTrainingDescription(words,today,'done'),date=d.date||today;
+ if(!d.title&&window.LanguageModel){let model;try{if(await LanguageModel.availability()==='available'){model=await LanguageModel.create();const label=(await model.prompt('Classify the explicit sport. Reply exactly Hockey, Football, Strength, Endurance, Mobility, Cycling or UNKNOWN: '+JSON.stringify(words))).trim();if(['Hockey','Football','Strength','Endurance','Mobility','Cycling'].includes(label))d.title=label}}catch{}finally{model?.destroy()}}
+ if(busy||pending?.id!==draftId||!$('describe54').open||athlete.id!==child||$('entry54').hidden||$('describe54').hidden||$('words54').value.trim()!==words)return;
+ const norm=a=>a.trim().toLowerCase(),same=a=>norm(a)===norm(d.title||'')||(d.title&&parseTrainingDescription(a,date,'done').title===d.title);
+ const ps=plans.filter(p=>p.session_date===date&&same(p.title)&&!linkedLogForPlan(p.id));
+ const plan=ps.length===1?ps[0]:null,past=logs.filter(l=>l.session_date<date&&same(l.activity)).sort((a,b)=>b.session_date.localeCompare(a.session_date))[0];
+ const ref=plan||past,base=ref?.planned_minutes??ref?.actual_minutes;
+ const delta=words.match(/(et kvarter|\d+\s*(?:minutter|min))\s*(?:kortere|før|tidligere)/i);
+ const mins=delta?(base?base-(/kvarter/i.test(delta[1])?15:parseInt(delta[1])):null):d.minutes??base;
+ openSession(plan,null,{date,title:ref?.title||ref?.activity||d.title,minutes:mins>0?mins:'',intensity:d.intensity,origin:ref?'Basert på '+(plan?'planen':'økta '+dayLabel(ref.session_date))+' · '+base+' min.':''});
+ if(!$('minutes54').value)$('ask54').textContent='Omtrent hvor lenge trente du?'
+};
+$('confirm54').onsubmit=async e=>{
+ e.preventDefault();
+ const feedback=(text,field)=>{const out=$('ask54');out.textContent=text;(field||out).focus();out.scrollIntoView({block:'nearest'})};
+ if(busy)return;
+ if(!pending?.owned||!canLogTraining()){feedback('Du har ikke skrivetilgang til denne økten.');return}
+ const date=$('date54').value,title=$('activity54').value.trim(),mins=Number($('minutes54').value),effort=Number($('scale54').checked?$('rpe54').value:document.querySelector('[name=e54]:checked')?.value)||null;
+ if(title.length<2){feedback('Velg en aktivitet eller skriv inn navnet.',$('activity54'));return}
+ if(!date||date>today){feedback('Velg dagens dato eller en tidligere dato.',$('date54'));return}
+ if(!Number.isInteger(mins)||mins<1||mins>480){feedback('Skriv inn hvor lenge økta varte (1–480 minutter).',$('minutes54'));return}
+ if($('scale54').checked&&!$('rpe54').validity.valid){feedback('Velg et helt tall fra 1 til 10, eller la RPE stå tomt.',$('rpe54'));return}
+ const duplicate=logs.some(l=>l.session_date===date&&l.activity?.toLowerCase()===title.toLowerCase());
+ const signature=JSON.stringify([date,title,mins,effort,pending.planId]);
+ if(!pending.editing&&duplicate&&pending.duplicateConfirmation!==signature){
+  pending.duplicateConfirmation=signature;feedback('Du har ført samme aktivitet denne dagen. Trykk på Lagre økt igjen hvis dette er en egen økt.');return
+ }
+ const samePlans=plans.filter(p=>p.session_date===date&&p.title===title&&!linkedLogForPlan(p.id));
+ if(!pending.editing&&!pending.planId&&samePlans.length>1){$('ask54').textContent='Velg riktig økt fra ukeoversikten.';return}
+ busy=true;$('save54').disabled=true;$('save54').textContent='Lagrer …';$('ask54').textContent='Lagrer økta …';
+ try{
+ const result=pending.editing&&member().role==='athlete'?await client.rpc('athlete_edit_training_session',{p_athlete:athlete.id,p_id:pending.id,p_kind:'log',p_title:title,p_date:date,p_minutes:mins,p_rpe:effort}):pending.editing?await client.from('standalone_session_logs').update({activity:title,session_date:date,actual_minutes:mins,effort}).eq('id',pending.id).eq('created_by',sessionUser.id).eq('athlete_id',athlete.id).select('id').single():await client.rpc('training_family_log',{p_id:pending.id,p_athlete:athlete.id,p_date:date,p_activity:title,p_minutes:mins,p_effort:effort,p_plan:pending.planId||samePlans[0]?.id||null,p_quality:false,p_symptom:$('sym54').value.trim()});
+ if(result.error)throw result.error;
+ homeScreen();info(title+' · '+mins+' min lagret.');window.scrollTo(0,0);try{await refresh()}catch{info(title+' · '+mins+' min lagret. Last siden på nytt for å oppdatere oversikten.')}
+ }catch(err){feedback('Kunne ikke lagre økta. '+err.message)}finally{busy=false;$('save54').disabled=false;$('save54').textContent=pending?.editing?'Lagre endringer':'Lagre økt'}
+};
+$('noteForm').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;try{const n=$('dayText').value.trim();if(!n)return;const res=await client.from('training_family_day_notes').insert({id:crypto.randomUUID(),athlete_id:athlete.id,day:today,note:n});if(res.error)throw res.error;$('dayText').value='';await refresh();homeScreen();info('Notatet er lagret.')}catch(err){info(err.message)}finally{busy=false}};
+function advanced54(){detailMode=true;document.body.classList.remove('family54');$('backHome54').hidden=false;$('accountMenu').open=false;setView('athlete');showAthleteTab('overview');$('familyDetail').checked=true;familyOverview();window.scrollTo(0,0)}
+$('more54').onclick=advanced54;$('accountTools').onclick=()=>{advanced54();if(canAdmin())setView('admin')};
+$('backHome54').onclick=()=>{detailMode=false;renderView();homeScreen();window.scrollTo(0,0)};
+$('signout54').onclick=()=>$('logout').click();
+$('child54').onchange=()=>{$('athleteSelect').value=$('child54').value;$('athleteSelect').dispatchEvent(new Event('change'))};
+
+client.auth.onAuthStateChange(function(event){if(event==="SIGNED_OUT")showLoggedIn(false)});
+signedIn().catch(message);
+})();
+</script></body></html>
